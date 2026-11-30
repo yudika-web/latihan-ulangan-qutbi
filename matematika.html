@@ -149,6 +149,11 @@ summary{cursor:pointer;font-weight:700}
 .subject-home{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:470px){.chapters,.stats{grid-template-columns:minmax(0,1fr)}}
 @media print{.print-question img{width:80mm}}
+
+.send-result{margin-top:14px}
+.send-result p{margin-bottom:6px}
+#student-name[readonly]{background:#f1f5ef}
+@media print{#bank-loading{display:none!important}}
 </style>
 </head>
 <body>
@@ -175,7 +180,7 @@ summary{cursor:pointer;font-weight:700}
   <section class="panel identity" aria-labelledby="student-label">
     <div>
       <label for="student-name" id="student-label">Nama siswa</label>
-      <p id="name-hint">Isi nama dan jawab semua soal untuk melihat hasil.</p>
+      <p id="name-hint">Isi nama dan jawab semua soal. Saat hasil diperiksa, nama dan jawaban dikirim ke rekap guru.</p>
     </div>
     <input type="text" id="student-name" name="student-name" maxlength="100" autocomplete="name"
       placeholder="Masukkan nama lengkap" aria-describedby="name-hint name-error" required>
@@ -220,6 +225,7 @@ summary{cursor:pointer;font-weight:700}
   </details>
 </dialog>
 <section id="print-sheet" aria-label="Lembar cetak"></section>
+<script src="hasil.js"></script>
 <script>
 "use strict";
 const chapters = [{"number": 1, "name": "Bab 1 · Bilangan Cacah dan Uang", "short": "Bilangan Cacah dan Uang"}, {"number": 2, "name": "Bab 2 · Operasi Hitung dan Pola Bilangan", "short": "Operasi Hitung dan Pola Bilangan"}, {"number": 3, "name": "Bab 3 · Pecahan", "short": "Pecahan"}];
@@ -232,8 +238,9 @@ const html = value => String(value).replace(/[&<>"']/g, char =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 const group = question => Number(question.level[1]) <= 3 ? "LOTS" : "HOTS";
 const cleanName = value => typeof value === "string" ? value.trim().slice(0, 100) : "";
-const blank = () => ({name:"", active:0, answers:Array(questions.length).fill(null), graded:false});
+const blank = () => ({name:"", active:0, answers:Array(questions.length).fill(null), graded:false, submission:null});
 let state = load();
+const delivery = window.QutbiResults.connect({bank:'matematika', alphabet, getState:() => state, save});
 
 function load() {
   try {
@@ -241,7 +248,9 @@ function load() {
     if (!Array.isArray(stored?.answers) || stored.answers.length !== questions.length) return blank();
     const answers = stored.answers.map(value => Number.isInteger(value) && value >= 0 && value < alphabet.length ? value : null);
     const active = Number.isInteger(stored.active) && questions[stored.active] ? stored.active : 0;
-    return {name:cleanName(stored.name), active, answers, graded: stored.graded === true && answers.every(value => value !== null)};
+    const graded = stored.graded === true && answers.every(value => value !== null);
+    const submission = graded ? window.QutbiResults.restore(stored.submission) : null;
+    return {name:submission ? submission.name : cleanName(stored.name), active, answers, graded, submission};
   } catch {
     return blank();
   }
@@ -338,10 +347,12 @@ function renderResult() {
       <div><strong>Skor akhir</strong><div class="score">${new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2}).format(correct.length / questions.length * 100)} <span>/ 100</span></div></div>
     </div>
     <div class="stats">${stats.join("")}</div>
+    <div class="send-result" id="send-result" aria-live="polite"></div>
     <div class="card-bottom">
       <button type="button" class="btn btn-primary" id="review-open" aria-controls="review" aria-expanded="false">Tinjau jawaban</button>
       <button type="button" class="btn" id="restart">Ulangi latihan</button>
     </div>`;
+  delivery.render();
 }
 
 function renderReview(filter) {
@@ -393,10 +404,14 @@ byId("chapters").innerHTML = chapters.map(chapter => `<button class="chapter" ty
 byId("numbers").innerHTML = questions.map((question, index) => `<button type="button" class="jump" data-question="${index}">${question.number}</button>`).join("");
 byId("illustrated-count").textContent = questions.filter(question => question.figure).length;
 byId("student-name").value = state.name;
+byId("student-name").readOnly = Boolean(state.submission);
 byId("student-name").addEventListener("input", event => {
   state.name = cleanName(event.target.value);
   if (state.name) setNameError("");
-  if (state.graded) byId("result-student-name").textContent = state.name || "Belum diisi";
+  if (state.graded) {
+    byId("result-student-name").textContent = state.name || "Belum diisi";
+    delivery.render();
+  }
   save();
 });
 
@@ -444,6 +459,7 @@ function checkAnswers() {
   renderNavigation();
   renderResult();
   byId("result-title").focus();
+  delivery.send();
 }
 byId("result").addEventListener("click", event => {
   if (event.target.id === "review-open") {
@@ -456,6 +472,7 @@ byId("result").addEventListener("click", event => {
   if (event.target.id !== "restart" || !window.confirm("Mulai ulang dan hapus nama serta jawaban latihan ini?")) return;
   state = blank();
   byId("student-name").value = "";
+  byId("student-name").readOnly = false;
   byId("review").hidden = true;
   byId("review-list").innerHTML = "";
   setNameError("");
