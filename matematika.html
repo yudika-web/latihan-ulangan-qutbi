@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e34">
+<title>Latihan Matematika Kelas III SD · Bab 1–3</title>
+<style>
+:root{color-scheme:light;--bg:#f2f1e9;--paper:#fffefa;--ink:#193d33;--muted:#4d6259;--line:#d7e2d8;--soft:#e9f1e7;--accent:#dbed98;--dark:#143e34;--red:#a43333;--red-bg:#fff0ee;--shadow:0 12px 34px #193d3310}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.48}
+a{color:inherit}
+:focus-visible{outline:3px solid #2b705a;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1176px;margin:0 auto;padding-inline:clamp(16px,4vw,42px)}
+.mast{background:var(--dark);color:#fff}
+.mast .shell{padding-top:20px;padding-bottom:35px}
+.topline,.hero,.actions,.panel-head,.progress-line,.card-bottom,.section-intro,.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{margin:0;font-weight:750;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.hero{align-items:end}
+.hero h1{font-size:clamp(2.02rem,5.4vw,3.55rem);letter-spacing:-.055em;line-height:1.06;margin:24px 0 8px}
+.hero p{margin:0;color:#e1eddf}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;padding:9px 15px;font-weight:700;font-size:.92rem}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn-primary{background:var(--dark);color:white;border-color:var(--dark)}
+.btn-primary:hover:not(:disabled){background:#22624e}
+.mast .btn{background:#214e43;border-color:#53796e;color:#fff}
+.mast .btn:hover{background:#316357}
+.mast :focus-visible{outline-color:var(--accent)}
+main.shell{padding-block:24px 42px}
+.identity{margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:4px 20px;align-items:center}
+.identity label{display:block;font-size:1.05rem;font-weight:740}
+.identity p{margin:3px 0 0;color:var(--muted);font-size:.89rem}
+.identity input{min-width:0;width:100%;min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.identity input[aria-invalid=true]{border-color:var(--red)}
+.identity .name-error{color:var(--red);font-weight:650;grid-column:2}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}
+.chapter{min-width:0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:730}
+.chapter small{display:block;color:var(--muted);font-size:.74rem}
+.chapter[aria-current=true]{background:var(--soft);border-color:#467a62}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);box-shadow:var(--shadow)}
+.panel h2,.panel h3,.panel p{margin-top:0}
+.section-intro{margin:0 0 12px;align-items:baseline}
+.section-intro h2{font-size:clamp(1rem,2.1vw,1.15rem);margin:0}
+.section-intro span{color:var(--muted);font-size:.81rem;font-weight:680}
+.question fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.question legend{margin:0 0 16px;padding:0;font-weight:720;font-size:clamp(1.14rem,2.3vw,1.43rem);line-height:1.38;letter-spacing:-.012em}
+.stimulus{margin:0 0 16px}
+.stimulus img{display:block;width:100%;max-width:580px;height:auto;border:1px solid var(--line);border-radius:10px}
+.stimulus figcaption{margin-top:5px;font-size:.78rem;color:var(--muted)}
+.options{display:grid;gap:8px}
+.option{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:53px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;cursor:pointer}
+.option:hover{border-color:#6c947b}
+.option:has(input:checked){background:var(--soft);border-color:#467a62}
+.option:has(input:focus-visible){outline:3px solid #2b705a;outline-offset:2px}
+.option input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.letter{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:750;background:#f0f3ee}
+.option:has(input:checked) .letter,.option.correct .letter{background:var(--dark);color:white;border-color:var(--dark)}
+.option.correct{background:#e8f4e8;border-color:#4c8769;cursor:default}
+.option.wrong:has(input:checked){background:var(--red-bg);border-color:#cd8181;cursor:default}
+.option.wrong:has(input:checked) .letter{background:var(--red);border-color:var(--red);color:white}
+.option:has(:disabled){cursor:default}
+.answer-note{background:var(--soft);border-radius:10px;padding:11px 13px;margin:14px 0 0!important}
+.answer-note strong{display:block;margin-bottom:3px}
+.card-bottom{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
+.side{position:sticky;top:12px;padding:16px}
+.side h2{font-size:1rem;margin:0}
+.progress-line{font-size:.87rem;margin-top:10px}
+progress{appearance:none;width:100%;height:9px;margin:8px 0 14px;border:0;background:var(--soft);border-radius:12px;display:block;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--soft);border-radius:12px}
+progress::-webkit-progress-value{background:#427d5c;border-radius:12px}
+progress::-moz-progress-bar{background:#427d5c;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.jump{height:35px;padding:0;background:#fff;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:.8rem}
+.jump:hover{border-color:#467a62}
+.jump.done{background:var(--soft);border-color:#88a992}
+.jump.wrong{background:var(--red-bg);border-color:#cb8b8b;color:#842525}
+.jump[aria-current=true]{outline:2px solid var(--dark);outline-offset:0}
+.side>.btn{width:100%}
+.status{margin:10px 0 0!important;color:var(--red);font-weight:650;font-size:.88rem}
+.result{margin:0 0 18px}
+.result h2{margin-bottom:4px}
+.result p{margin-bottom:8px;color:var(--muted)}
+.result-top{align-items:flex-start}
+#result-student-name{overflow-wrap:anywhere}
+.score{font-size:2.2rem;line-height:1;font-weight:820;letter-spacing:-.04em}
+.score span{font-size:1rem;letter-spacing:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:9px;padding:9px;font-size:.83rem}
+.stats strong{display:block;font-size:1.03rem}
+.review{margin:0 0 18px}
+.review h2{margin:0}
+.review-filters{margin:14px 0 10px;justify-content:flex-start;gap:7px}
+.review-filters .btn[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.review-list{display:grid;gap:6px}
+.review-item{margin:0;border:1px solid var(--line);border-radius:9px;background:#fff}
+.review-item summary{padding:10px 12px}
+.review-mark{display:inline-block;margin-inline:4px 6px;padding:1px 7px;border-radius:5px;background:#e8f4e8;color:#235c41;font-size:.8rem}
+.review-item.is-wrong .review-mark{background:var(--red-bg);color:#842525}
+.review-body{padding:2px 14px 10px}
+.review-body p{margin:4px 0 8px}
+.review-body .stimulus img{max-width:420px}
+.empty-review{margin:8px 0!important;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--paper);max-width:min(760px,calc(100% - 24px));width:100%;max-height:88vh;padding:clamp(14px,3vw,24px);box-shadow:0 15px 60px #0003}
+dialog::backdrop{background:#10332999}
+dialog h2{margin:0}
+dialog h3{margin:17px 0 6px}
+dialog p{margin:9px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.table-wrap{overflow:auto}
+details{margin-top:11px}
+summary{cursor:pointer;font-weight:700}
+#print-sheet{display:none}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(max-width:470px){
+  .chapters,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .identity{grid-template-columns:minmax(0,1fr);gap:8px}
+  .identity .name-error{grid-column:1}
+  .chapter{padding:7px 9px}
+  .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .jump{height:38px}
+  .hero h1{margin-top:22px}
+  .mast .shell{padding-bottom:23px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font-size:10.5pt}
+  .mast,main.shell,dialog,noscript{display:none!important}
+  #print-sheet{display:block}
+  #print-sheet h1{font-size:18pt;margin:0 0 4pt}
+  #print-sheet h2{font-size:13pt;margin:13pt 0 5pt;break-after:avoid}
+  #print-sheet p{margin:0 0 4pt}
+  .print-question{break-inside:avoid;margin-bottom:8pt}
+  .print-question ol{margin:3pt 0 0;padding-left:23pt}
+  .print-question img{width:65mm;max-width:100%;height:auto;display:block;margin:4pt 0}
+}
+.image-instruction{margin:0 0 8px;color:var(--muted)}.situation{padding:12px 16px;border-left:4px solid #73925d;background:#f1f5ec;margin:0 0 14px;border-radius:4px;line-height:1.5}.situation strong{font-size:.85em}.situation p{margin:3px 0}.stimulus img{max-width:660px;max-height:370px;object-fit:contain;background:#fff}.print-question>strong{display:block;margin:3pt 0}.print-question img{object-fit:contain;max-height:52mm}.print-question .situation{padding:4pt 8pt;margin:3pt 0}.print-question img[alt^="Lima tahap"],.print-question img[alt^="Empat jajaran"]{width:100mm;max-height:70mm}
+
+.chapters,.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subject-home{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:470px){.chapters,.stats{grid-template-columns:minmax(0,1fr)}}
+@media print{.print-question img{width:80mm}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="shell">
+    <div class="topline">
+      <p class="brand">Matematika · Kelas III SD</p>
+      <div class="actions">
+        <a class="btn subject-home" href="./">Pilih mata pelajaran</a>
+        <button class="btn" id="print" type="button">Cetak soal</button>
+        <button class="btn" id="teacher-open" type="button">Kisi-kisi &amp; kunci</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Latihan Matematika Bab 1–3</h1>
+        <p>30 soal pilihan ganda A, B, C · <span id="illustrated-count"></span> soal bergambar</p>
+      </div>
+    </div>
+  </div>
+</header>
+<noscript><p class="shell">Aktifkan JavaScript di browser untuk membuka latihan ini.</p></noscript>
+<main class="shell">
+  <section class="panel identity" aria-labelledby="student-label">
+    <div>
+      <label for="student-name" id="student-label">Nama siswa</label>
+      <p id="name-hint">Isi nama dan jawab semua soal untuk melihat hasil.</p>
+    </div>
+    <input type="text" id="student-name" name="student-name" maxlength="100" autocomplete="name"
+      placeholder="Masukkan nama lengkap" aria-describedby="name-hint name-error" required>
+    <p class="name-error" id="name-error" role="status" hidden></p>
+  </section>
+  <nav class="chapters" id="chapters" aria-label="Pilih bab"></nav>
+  <section class="panel result" id="result" aria-labelledby="result-title" hidden></section>
+  <section class="panel review" id="review" aria-labelledby="review-title" hidden>
+    <div class="panel-head">
+      <h2 id="review-title" tabindex="-1">Tinjauan jawaban</h2>
+      <button type="button" class="btn" id="review-close">Tutup tinjauan</button>
+    </div>
+    <div class="actions review-filters" id="review-filters" role="group" aria-label="Filter jawaban">
+      <button type="button" class="btn" data-review-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="btn" data-review-filter="correct" aria-pressed="false">Benar</button>
+      <button type="button" class="btn" data-review-filter="wrong" aria-pressed="false">Salah</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </section>
+  <div class="layout">
+    <section class="panel question" id="question" aria-label="Soal aktif"></section>
+    <aside class="panel side" aria-labelledby="nav-title">
+      <div class="panel-head"><h2 id="nav-title">Nomor soal</h2></div>
+      <div class="progress-line"><span>Terjawab</span><strong id="progress-text">0 / 30</strong></div>
+      <progress id="progress" max="30" value="0" aria-label="Soal terjawab"></progress>
+      <nav class="grid" id="numbers" aria-label="Lompat ke soal"></nav>
+      <button class="btn btn-primary" id="submit" type="button">Periksa hasil</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </aside>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="teacher-title">
+  <div class="topline">
+    <h2 id="teacher-title">Kisi-kisi dan kunci</h2>
+    <button class="btn" id="teacher-close" type="button" autofocus>Tutup</button>
+  </div>
+  <p>Skor akhir dihitung dengan membagi jumlah jawaban benar dengan 30, lalu mengalikannya dengan 100.</p>
+  <div class="table-wrap" id="blueprint"></div>
+  <p>Soal disusun berdasarkan foto latihan Bab 1–3 yang diberikan. Soal LOTS melatih mengingat, memahami, dan menerapkan. Soal HOTS melatih siswa membandingkan hasil atau memilih langkah penyelesaian.</p>
+  <details><summary>Lihat kunci, pembahasan, dan rujukan soal</summary>
+    <div class="table-wrap" id="teacher-key"></div>
+  </details>
+</dialog>
+<section id="print-sheet" aria-label="Lembar cetak"></section>
+<script>
+"use strict";
+const chapters = [{"number": 1, "name": "Bab 1 · Bilangan Cacah dan Uang", "short": "Bilangan Cacah dan Uang"}, {"number": 2, "name": "Bab 2 · Operasi Hitung dan Pola Bilangan", "short": "Operasi Hitung dan Pola Bilangan"}, {"number": 3, "name": "Bab 3 · Pecahan", "short": "Pecahan"}];
+const questions = [{"number": 1, "chapter": 1, "level": "C1", "prompt": "Lambang bilangan dari empat ribu tiga ratus enam adalah ….", "options": ["4.306", "4.360", "4.036"], "key": 0, "explanation": "Empat ribu + tiga ratus + enam = 4.000 + 300 + 6 = 4.306.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 2, "chapter": 1, "level": "C2", "prompt": "Angka 7 pada bilangan 3.742 menempati tempat ….", "options": ["puluhan", "satuan", "ratusan"], "key": 2, "explanation": "Dari kanan ke kiri, angka 2 menempati satuan, angka 4 puluhan, dan angka 7 ratusan.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 3, "chapter": 1, "level": "C2", "prompt": "Bilangan berapakah yang ditunjukkan oleh gambar?", "options": ["3.264", "3.246", "3.426"], "key": 1, "explanation": "Ada 3 ribuan, 2 ratusan, 4 puluhan, dan 6 satuan. Jumlahnya 3.000 + 200 + 40 + 6 = 3.246.", "source": "Acuan materi · foto Latihan Ulangan Bab 1", "figure": "place"}, {"number": 4, "chapter": 1, "level": "C2", "prompt": "Nilai angka 8 pada bilangan 2.583 adalah ….", "options": ["80", "800", "8"], "key": 0, "explanation": "Angka 8 berada di tempat puluhan, sehingga nilainya 8 × 10 = 80.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 5, "chapter": 1, "level": "C2", "prompt": "Bilangan manakah yang paling besar?", "options": ["3.458", "3.485", "3.408"], "key": 1, "explanation": "Ketiganya memiliki angka ribuan dan ratusan yang sama. Bilangan 3.485 memiliki angka puluhan terbesar, yaitu 8.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 6, "chapter": 1, "level": "C2", "prompt": "Urutan bilangan dari yang terkecil ke yang terbesar adalah ….", "options": ["2.605, 2.560, 2.650", "2.650, 2.605, 2.560", "2.560, 2.605, 2.650"], "key": 2, "explanation": "Bilangan 2.560 memiliki angka ratusan terkecil. Dari dua bilangan lainnya, 2.605 memiliki angka puluhan lebih kecil daripada 2.650.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 7, "chapter": 1, "level": "C3", "prompt": "Bilangan manakah yang lebih besar dari 4.350 sekaligus lebih kecil dari 4.450?", "options": ["4.305", "4.405", "4.504"], "key": 1, "explanation": "Hanya 4.405 yang memenuhi kedua syarat. Bilangan 4.305 kurang dari 4.350 dan 4.504 lebih dari 4.450.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 8, "chapter": 1, "level": "C3", "prompt": "Berapa jumlah nilai uang pada keempat kartu?", "options": ["Rp17.000", "Rp18.000", "Rp19.000"], "key": 2, "explanation": "Rp10.000 + Rp5.000 + Rp2.000 + Rp2.000 = Rp19.000.", "source": "Acuan materi · foto Latihan Ulangan Bab 1", "figure": "money"}, {"number": 9, "chapter": 1, "level": "C3", "prompt": "Lina membeli buku seharga Rp12.500. Ia membayar dengan uang Rp20.000. Berapa kembalian yang diterima Lina?", "options": ["Rp7.500", "Rp8.500", "Rp12.500"], "key": 0, "explanation": "Kembalian = Rp20.000 − Rp12.500 = Rp7.500.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 10, "chapter": 1, "level": "C4", "prompt": "Dito punya 3 lembar uang Rp5.000. Sari punya 5 lembar uang Rp2.000. Siapa yang mempunyai lebih banyak uang dan berapa selisihnya?", "options": ["Sari, Rp5.000", "Dito, Rp5.000", "Dito, Rp3.000"], "key": 1, "explanation": "Uang Dito Rp15.000 dan uang Sari Rp10.000. Dito punya Rp5.000 lebih banyak.", "source": "Acuan materi · foto Latihan Ulangan Bab 1"}, {"number": 11, "chapter": 2, "level": "C3", "prompt": "Hasil dari 648 + 237 adalah ….", "options": ["875", "895", "885"], "key": 2, "explanation": "648 + 200 = 848. Tambahkan 37, sehingga hasilnya 885.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 12, "chapter": 2, "level": "C3", "prompt": "Hasil dari 1.582 − 436 adalah ….", "options": ["1.146", "1.156", "1.246"], "key": 0, "explanation": "1.582 − 400 = 1.182. Kurangi 36 lagi, sehingga hasilnya 1.146.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 13, "chapter": 2, "level": "C3", "prompt": "Jika pola pada gambar berlanjut, berapa pensil yang ada di kotak keempat?", "options": ["9", "8", "10"], "key": 0, "explanation": "Banyak pensil bertambah 2 pada setiap langkah: 3, 5, 7, lalu 9.", "source": "Acuan materi · foto Latihan Ulangan Bab 2", "figure": "pencils"}, {"number": 14, "chapter": 2, "level": "C3", "prompt": "Bilangan yang melengkapi pola 36, 32, …, 24, 20 adalah ….", "options": ["26", "28", "30"], "key": 1, "explanation": "Setiap bilangan berkurang 4. Jadi, bilangan yang hilang adalah 32 − 4 = 28.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 15, "chapter": 2, "level": "C3", "prompt": "Hasil dari 124 × 5 adalah ….", "options": ["520", "605", "620"], "key": 2, "explanation": "124 × 5 = 100 × 5 + 20 × 5 + 4 × 5 = 500 + 100 + 20 = 620.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 16, "chapter": 2, "level": "C4", "prompt": "Pembagian manakah yang hasilnya paling besar?", "options": ["84 ÷ 7", "96 ÷ 6", "90 ÷ 6"], "key": 1, "explanation": "Hasil ketiga pembagian berturut-turut adalah 12, 16, dan 15. Hasil terbesar adalah 16.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 17, "chapter": 2, "level": "C3", "prompt": "Hasil dari 144 ÷ (42 − 30) adalah ….", "options": ["12", "14", "16"], "key": 0, "explanation": "Hitung yang di dalam kurung dahulu. Karena 42 − 30 = 12, maka 144 ÷ 12 = 12.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 18, "chapter": 2, "level": "C3", "prompt": "Hasil dari 460 − 120 × 3 adalah ….", "options": ["1.020", "340", "100"], "key": 2, "explanation": "Kerjakan perkalian dahulu. Karena 120 × 3 = 360, maka 460 − 360 = 100.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 19, "chapter": 2, "level": "C3", "prompt": "Bilangan yang tepat untuk mengisi kotak pada 225 ÷ □ = 9 adalah ….", "options": ["24", "25", "27"], "key": 1, "explanation": "225 ÷ 9 = 25. Periksa dengan 25 × 9 = 225.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 20, "chapter": 2, "level": "C4", "prompt": "Tiga kotak masing-masing berisi 36 krayon. Semua krayon dibagi sama rata kepada 9 kelompok. Berapa krayon yang diterima setiap kelompok?", "options": ["12", "9", "18"], "key": 0, "explanation": "Jumlah krayon 3 × 36 = 108. Setiap kelompok menerima 108 ÷ 9 = 12 krayon.", "source": "Acuan materi · foto Latihan Ulangan Bab 2"}, {"number": 21, "chapter": 3, "level": "C2", "prompt": "Pecahan yang menyatakan bagian berwarna hijau pada gambar adalah ….", "options": ["3/5", "5/8", "3/8"], "key": 2, "explanation": "Ada 8 petak sama besar dan 3 petak berwarna hijau. Pecahannya 3/8.", "source": "Acuan materi · foto Latihan Ulangan Bab 3", "figure": "fraction-grid"}, {"number": 22, "chapter": 3, "level": "C2", "prompt": "Perbandingan pecahan manakah yang benar?", "options": ["1/6 > 1/8", "1/6 > 1/4", "1/8 > 1/4"], "key": 0, "explanation": "Jika pembilangnya sama, pecahan dengan penyebut lebih kecil lebih besar. Karena itu 1/6 lebih besar dari 1/8.", "source": "Acuan materi · foto Latihan Ulangan Bab 3"}, {"number": 23, "chapter": 3, "level": "C2", "prompt": "Urutan pecahan dari yang terbesar ke yang terkecil adalah ….", "options": ["2/9, 4/9, 7/9", "7/9, 4/9, 2/9", "7/9, 2/9, 4/9"], "key": 1, "explanation": "Ketiganya berpenyebut 9. Urutkan pembilang dari yang terbesar: 7, 4, lalu 2.", "source": "Acuan materi · foto Latihan Ulangan Bab 3"}, {"number": 24, "chapter": 3, "level": "C2", "prompt": "Pecahan yang senilai dengan 2/3 adalah ….", "options": ["2/6", "4/9", "4/6"], "key": 2, "explanation": "Kalikan pembilang dan penyebut 2/3 dengan 2. Hasilnya 4/6.", "source": "Acuan materi · foto Latihan Ulangan Bab 3"}, {"number": 25, "chapter": 3, "level": "C3", "prompt": "Perhatikan kedua pita pada gambar. Berapa hasil penjumlahan pecahan yang ditunjukkan oleh bagian berwarna?", "options": ["5/7", "5/14", "6/7"], "key": 0, "explanation": "Gambar menunjukkan 2/7 + 3/7. Jumlahkan pembilangnya dan pertahankan penyebut 7, sehingga hasilnya 5/7.", "source": "Acuan materi · foto Latihan Ulangan Bab 3", "figure": "fraction-add"}, {"number": 26, "chapter": 3, "level": "C3", "prompt": "Dua bagian berwarna pada pita dicoret. Berapa pecahan bagian berwarna yang masih tersisa?", "options": ["2/9", "4/9", "4/7"], "key": 1, "explanation": "Semula 6/9 bagian berwarna. Setelah 2/9 bagian dicoret, sisanya 6/9 − 2/9 = 4/9.", "source": "Acuan materi · foto Latihan Ulangan Bab 3", "figure": "fraction-subtract"}, {"number": 27, "chapter": 3, "level": "C3", "prompt": "Hasil dari 5/16 + 4/16 + 3/16 adalah ….", "options": ["12/16", "11/16", "12/48"], "key": 0, "explanation": "Jumlah pembilang 5 + 4 + 3 = 12. Penyebutnya tetap 16, sehingga hasilnya 12/16.", "source": "Acuan materi · foto Latihan Ulangan Bab 3"}, {"number": 28, "chapter": 3, "level": "C3", "prompt": "Hasil dari 13/15 − 5/15 − 4/15 adalah ….", "options": ["8/15", "5/15", "4/15"], "key": 2, "explanation": "Kurangi pembilang dari kiri ke kanan: 13 − 5 − 4 = 4. Penyebutnya tetap 15.", "source": "Acuan materi · foto Latihan Ulangan Bab 3"}, {"number": 29, "chapter": 3, "level": "C2", "prompt": "Berapa pecahan jumlah apel hijau dibandingkan dengan jumlah semua apel pada gambar?", "options": ["3/8", "5/3", "5/8"], "key": 2, "explanation": "Ada 5 apel hijau dari 8 apel seluruhnya. Pecahannya 5/8.", "source": "Acuan materi · foto Latihan Ulangan Bab 3", "figure": "apples"}, {"number": 30, "chapter": 3, "level": "C4", "prompt": "Ibu membuka satu kantong tepung yang penuh. Ia memakai 4/10 dari isi semula untuk roti dan 3/10 dari isi semula untuk kue. Berapa bagian tepung yang masih tersisa?", "options": ["7/10", "3/10", "1/10"], "key": 1, "explanation": "Tepung yang dipakai 4/10 + 3/10 = 7/10. Satu kantong penuh adalah 10/10, jadi sisanya 10/10 − 7/10 = 3/10.", "source": "Acuan materi · foto Latihan Ulangan Bab 3"}];
+const figures = {"place": {"src": "data:image/png;base64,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", "alt": "Blok nilai tempat: kolom ribuan 3 blok, ratusan 2 lempeng, puluhan 4 batang, dan satuan 6 kotak.", "width": 640, "height": 192}, "money": {"src": "data:image/png;base64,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", "alt": "Empat kartu nilai uang: Rp10.000, Rp5.000, Rp2.000, dan Rp2.000.", "width": 640, "height": 170}, "pencils": {"src": "data:image/png;base64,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", "alt": "Kotak pertama berisi 3 pensil, kotak kedua 5, kotak ketiga 7, dan kotak keempat bertanda tanya.", "width": 640, "height": 168}, "fraction-grid": {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAACoAgMAAAANw7fCAAAADFBMVEX////4+vZUqHMyXExc7tt3AAAA3klEQVR42u3cIQ6DMBQGYDqYntp9thOguA/nmdpZEL3E1DSC6dY0Dabpvuf+5E/6BVL3ICxD23MZAAEBAQEBAQEBARueqbL/On1iXP/7Ce7vNN8/aQ5zXnimedxcEkBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQMDegbXredfiJ0Z54chy9IrbBn5DOo8sT8WCWwwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjYPbB2W+52lBqlQm8bmMFv7wEBAQEBAQEBAVueH0A8EOT8o2ddAAAAAElFTkSuQmCC", "alt": "Persegi panjang terdiri dari 2 baris masing-masing 4 petak. Tiga petak pada baris atas berwarna hijau.", "width": 640, "height": 168}, "fraction-add": {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAACCBAMAAAAktGQyAAAAG1BMVEX////4+vZUqHOWpZ6Pn5iLnJWElo4yXEwYOC4ssZcUAAABMUlEQVR42u3dsQnCQBSA4RdRrJ3CdTKFRSrBwhlSZAd7G9fJKpLCxibR4sQT7+D7GzFaPD7uPCKCzS70TSsEAAECBCiAAAECFECAAAEKIECAAAUQIECAAggQIEABBAgQoAACBAhQAAECBCiAAAECFECAACtvPXt2+Oss90vqOwua0wrMugLjunh5075e6RdXtsdMV7r0sVPm/Nnknc9AhwhAgHp7iBQ33inGmxVoCwsgQIAABRAgQICq5FZu3z4fzxExDVagLSyAAB0i6Y19+D7QFhZAgAABCiBAgABV161cRERMfemAzez/RPzE9+M5beGsK1AOEYAAAQogQIAABRAgQIACCBAgQAEECBCgAAIECFAAAQIEKIAAAQIUQIAAAQIUQIAAAQogQIAABRBgTT0Aw/oguvUCa/kAAAAASUVORK5CYII=", "alt": "Dua pita dengan tanda tambah. Masing-masing terbagi menjadi 7 bagian sama besar. Pita kiri memiliki 2 bagian hijau dan pita kanan memiliki 3 bagian hijau.", "width": 640, "height": 130}, "fraction-subtract": {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAACCBAMAAAAktGQyAAAAD1BMVEX////4+vZUqHMyXExqJyexDj3IAAACE0lEQVR42u3dwW3bQBRFUVpIA+6APaT/HlJBwBLcgJnsxBnO/CfJXsSOzl/yaSEcXMgwBNgvr4v7zF0QAAQIEKADCBAgQAcQIECADiBAgAAdQIAAATqAAAECdAABAgToAAIECNABBAjwP7ofdzqvz0fzW4FfqMDlz1u1vH6R6f1XNf382OQz0A8RgB++tX623vnypwa8XMpnYQLYFLVWz8IE8Hrb+L4uy7LdmABebx8/1tZlvzUBDAkelYUJYJ3gUVmYAJYJtpWFCWCVYFtZmAAWCfaVhQngvLO+sjABnHZ2rixMAGednSsLE8BJZ2NlYQI4djZWFiaAQ2ezysIE8NzZrLIwATx1Nq8sTAD7zuaVhQlg11lVWZgA9p3tj04A287KysIEsO1sf3wC2L69y+MTwOutS/mlb5gANu9uK95imAA2le170VmYAHaVzTsLE8C2sukXwXkC2FU2/6gLE8C+snlnYQJ4qmzWWZgAniubdRYmgENlY2dhAjhWNnYWJoCTys6dhQngrLJzZ2ECOK2s7yxMAOeV9Z2FCWBRWdtZmABWAbadhQlgGeDRWZgA1gEenYUJYNPUVj0LE8Cjqb18FiaAbVPls+3Olz/978Lf5AB+8l7u+8+G/uiEAv9tgU6BAAECdAABAgToAAIECNABBAgQoAMIECBAgA4gQIAAHUCAAAE6gAABAnQAAQIE6G7eX4NovzmF7cr9AAAAAElFTkSuQmCC", "alt": "Pita dengan 9 bagian sama besar. Enam bagian di kiri berwarna hijau dan dua di antaranya dicoret. Tiga bagian lain berwarna putih.", "width": 640, "height": 130}, "apples": {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAACWBAMAAAC88yS/AAAAG1BMVEX////4+vZznzhTgDy7RUgyXEw7WR5tSjFyKzLa4piAAAADcUlEQVR42u2bMW7bQBBFv2TSRJAi0Q0cHyRgoQOocR8gQGp1OoM7HcFFOjc6AAueRFCRPm5pElIKUTZE7pKrtYWYqzfNWObnN/E8M7tc2KOJiLfEGAQABCAAAUgAEIAABCABQAACEIAEAAEIQAASAAQgAAFIABCAAAQgAUAAAhCABAABCEAAEgAEIAABSAAQgAAMIqKe67/0/DuVqhxR7gVQ+vN9LY2nGaLMq4XX642k7XqKaOoB8Hq7PrikiFIWEVbhwQEc39Zf3OaITKKrT538furz1ZcnafwtQ5T5bWOyKJWqDFHmuQ/stb9sUe8i8uAySS9Y1A3w2sX/skVsY9gHfmyAzy4mlyzqBvjD5QdctogWZgb+37BupO+kciU91PkNooVULKWHOgfmNJpYb5ZGX/VXst/uJFpI0u5JE8n+tIN1sgG8UyZF6Wi3z+bbnUSL/cXdaJ/NTztYJ9sMjJVJqvJdnWNvUVJfHNU5CcrJCnBW7d+hdcgzX9G8KZqH5GQDGCuvV5h9lom/kyhpiZKAnOwVWDVOcSpE1SktPMub38lnfqJ5WzQPx8kGMG7TrmIvUWIQJcE4db6JbDcOu3AnUfffTQzdyQhwlkubvgJ2Es1zKe/rl8E6dVXgdnzj8CtyEVVRGrCTEWBcSZubngngJEoqKU97Bs5gnboqcOtySOMkqqKQnTjOOst54Cxvl29rhDqJ5nm7W1oTe7BOVOC5KpAReMIIpALfvwJj82vz8SLuJEosoiQIJyrwjDOQACAAAQhAwhvg+N3QR0E72YU3Lrc6idKgnWhhZiAAwwNYmodsVJ4sKiyiIggnKpAWBmCgAFfGfVK6Ol20NIuWYThRgbTwBwVoXMSbS7iTyLhnON4xDNiJCjxbC5tGaGuAOolME7sxrwfsRAWeqwINE6Dd/04iw8BpjpsBO9krsF3AhvJ1ErX7pdUtA3ayt3DNP5oef0bkCLCsD22rw+FtWnqKipaoCMjJXoGrqKZ+yCtf0bIpWobkZAVYaiopSl+zr6ioL77mkJzU8++u5eol+4sWklQsX3JYTtZ94GN902PXzU6i+/oZ7zuedbhO1gokOI0BIAABSAAQgAAEIAFAAAIQgAQAAQhAABIABCAAAUgAEIAABCABQAACEIAAJAAIQAACkAAgAAEIQAKAAATgRcU/Ibc+biVEuMYAAAAASUVORK5CYII=", "alt": "Delapan apel berjajar dari kiri: hijau, hijau, merah, hijau, merah, hijau, merah, hijau.", "width": 640, "height": 150}};
+const alphabet = "ABC";
+const storageKey = "matematika-kelas3-bab1-3-30";
+const byId = id => document.getElementById(id);
+const html = value => String(value).replace(/[&<>"']/g, char =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const group = question => Number(question.level[1]) <= 3 ? "LOTS" : "HOTS";
+const cleanName = value => typeof value === "string" ? value.trim().slice(0, 100) : "";
+const blank = () => ({name:"", active:0, answers:Array(questions.length).fill(null), graded:false});
+let state = load();
+
+function load() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    if (!Array.isArray(stored?.answers) || stored.answers.length !== questions.length) return blank();
+    const answers = stored.answers.map(value => Number.isInteger(value) && value >= 0 && value < alphabet.length ? value : null);
+    const active = Number.isInteger(stored.active) && questions[stored.active] ? stored.active : 0;
+    return {name:cleanName(stored.name), active, answers, graded: stored.graded === true && answers.every(value => value !== null)};
+  } catch {
+    return blank();
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {
+    // The current attempt still works in browsers with storage disabled.
+  }
+}
+
+function imageFor(question, printable = false) {
+  if (!question.figure) return "";
+  const figure = figures[question.figure];
+  const picture = `<img src="${figure.src}" alt="${html(figure.alt)}" width="${figure.width}" height="${figure.height}">`;
+  if (printable) return picture;
+  return `<figure class="stimulus">${picture}</figure>`;
+}
+
+function stimulusFor(question, printable = false) {
+  const intro = question.intro ? `<p class="image-instruction">${html(question.intro)}</p>` : "";
+  const situation = question.case ? `<div class="situation"><strong>Situasi latihan</strong><p>${html(question.case)}</p></div>` : "";
+  return intro + situation + imageFor(question, printable);
+}
+
+function renderQuestion(focus = false) {
+  const question = questions[state.active];
+  const chapter = chapters[question.chapter - 1];
+  const answer = state.answers[state.active];
+  const options = question.options.map((option, index) => {
+    const correct = state.graded && index === question.key;
+    const wrong = state.graded && index === answer && !correct;
+    const suffix = correct ? " · Kunci" : wrong ? " · Jawabanmu" : "";
+    return `<label class="option ${correct ? "correct" : ""} ${wrong ? "wrong" : ""}">
+      <input type="radio" name="answer" value="${index}" ${index === answer ? "checked" : ""} ${state.graded ? "disabled" : ""}>
+      <span class="letter">${alphabet[index]}</span><span>${html(option)}${suffix ? `<strong>${suffix}</strong>` : ""}</span>
+    </label>`;
+  });
+  const feedback = state.graded
+    ? `<p class="answer-note"><strong>${answer === question.key ? "Jawaban benar" : `Kunci ${alphabet[question.key]}`}</strong>${html(question.explanation)}</p>`
+    : "";
+  byId("question").innerHTML = `
+    <div class="section-intro"><h2 id="question-title" tabindex="-1">${html(chapter.name)}</h2><span>Soal ${question.number} dari ${questions.length}</span></div>
+    ${stimulusFor(question)}<fieldset><legend>${html(question.prompt)}</legend><div class="options">${options.join("")}</div></fieldset>
+    ${feedback}
+    <div class="card-bottom">
+      <button type="button" class="btn" data-move="-1" ${state.active === 0 ? "disabled" : ""}>Sebelumnya</button>
+      ${state.active === questions.length - 1 && !state.graded
+        ? '<button type="button" class="btn btn-primary" data-check>Periksa hasil</button>'
+        : `<button type="button" class="btn btn-primary" data-move="1" ${state.active === questions.length - 1 ? "disabled" : ""}>Berikutnya</button>`}
+    </div>`;
+  if (focus) byId("question-title").focus();
+}
+
+function renderNavigation() {
+  const activeChapter = questions[state.active].chapter;
+  for (const button of byId("chapters").querySelectorAll("button")) {
+    button.setAttribute("aria-current", String(Number(button.dataset.chapter) === activeChapter));
+  }
+  for (const button of byId("numbers").querySelectorAll("button")) {
+    const index = Number(button.dataset.question);
+    const answer = state.answers[index];
+    const done = answer !== null;
+    const wrong = state.graded && answer !== questions[index].key;
+    const description = state.graded ? (wrong ? "perlu ditinjau" : "benar") : (done ? "sudah dijawab" : "belum dijawab");
+    button.classList.toggle("done", done);
+    button.classList.toggle("wrong", wrong);
+    button.setAttribute("aria-current", String(index === state.active));
+    button.setAttribute("aria-label", `Soal ${index + 1}, ${description}`);
+  }
+  const answered = state.answers.filter(value => value !== null).length;
+  byId("progress").value = answered;
+  byId("progress-text").textContent = `${answered} / ${questions.length}`;
+  byId("submit").hidden = state.graded;
+}
+
+function renderResult() {
+  const result = byId("result");
+  result.hidden = !state.graded;
+  if (!state.graded) return;
+  const correct = questions.filter((question, index) => state.answers[index] === question.key);
+  const stats = chapters.map(chapter => {
+    const total = questions.filter(question => question.chapter === chapter.number).length;
+    const count = correct.filter(question => question.chapter === chapter.number).length;
+    return `<div>${html(chapter.short)}<strong>${count} dari ${total} benar</strong></div>`;
+  });
+  result.innerHTML = `
+    <div class="result-top">
+      <div><h2 id="result-title" tabindex="-1">Hasil latihan</h2>
+      <p><strong>Nama siswa</strong> <span id="result-student-name">${html(state.name || "Belum diisi")}</span></p>
+      <p>${correct.length} benar · ${questions.length - correct.length} salah</p></div>
+      <div><strong>Skor akhir</strong><div class="score">${new Intl.NumberFormat("id-ID", {maximumFractionDigits: 2}).format(correct.length / questions.length * 100)} <span>/ 100</span></div></div>
+    </div>
+    <div class="stats">${stats.join("")}</div>
+    <div class="card-bottom">
+      <button type="button" class="btn btn-primary" id="review-open" aria-controls="review" aria-expanded="false">Tinjau jawaban</button>
+      <button type="button" class="btn" id="restart">Ulangi latihan</button>
+    </div>`;
+}
+
+function renderReview(filter) {
+  const reviewed = questions.map((question, index) => ({
+    question,
+    answer:state.answers[index],
+    status:state.answers[index] === question.key ? "correct" : "wrong",
+  }));
+  const correct = reviewed.filter(item => item.status === "correct").length;
+  const labels = {all:`Semua (${reviewed.length})`, correct:`Benar (${correct})`, wrong:`Salah (${reviewed.length - correct})`};
+  for (const button of byId("review-filters").querySelectorAll("button")) {
+    const type = button.dataset.reviewFilter;
+    button.textContent = labels[type];
+    button.setAttribute("aria-pressed", String(type === filter));
+  }
+  const items = filter === "all" ? reviewed : reviewed.filter(item => item.status === filter);
+  byId("review-list").innerHTML = items.map(({question, answer, status}) => `
+    <details class="review-item ${status === "wrong" ? "is-wrong" : ""}">
+      <summary>Soal ${question.number} <span class="review-mark">${status === "correct" ? "Benar" : "Salah"}</span> ${html(chapters[question.chapter - 1].short)}</summary>
+      <div class="review-body">
+        ${stimulusFor(question)}<p><strong>${html(question.prompt)}</strong></p>
+        <p><strong>Jawabanmu</strong> ${alphabet[answer]}. ${html(question.options[answer])}</p>
+        <p><strong>Jawaban benar</strong> ${alphabet[question.key]}. ${html(question.options[question.key])}</p>
+        <p><strong>Pembahasan</strong> ${html(question.explanation)}</p>
+      </div>
+    </details>`).join("") || `<p class="empty-review">${filter === "wrong" ? "Semua jawaban benar." : "Belum ada jawaban benar pada percobaan ini."}</p>`;
+}
+
+function setNameError(message) {
+  byId("name-error").textContent = message;
+  byId("name-error").hidden = !message;
+  byId("student-name").setAttribute("aria-invalid", String(Boolean(message)));
+}
+
+function setStatus(message) {
+  byId("status").hidden = !message;
+  byId("status").textContent = message;
+}
+
+function goTo(index) {
+  if (!questions[index]) return;
+  state.active = index;
+  save();
+  renderQuestion(true);
+  renderNavigation();
+}
+
+byId("chapters").innerHTML = chapters.map(chapter => `<button class="chapter" type="button" data-chapter="${chapter.number}"><small>Bab ${chapter.number}</small>${html(chapter.short)}</button>`).join("");
+byId("numbers").innerHTML = questions.map((question, index) => `<button type="button" class="jump" data-question="${index}">${question.number}</button>`).join("");
+byId("illustrated-count").textContent = questions.filter(question => question.figure).length;
+byId("student-name").value = state.name;
+byId("student-name").addEventListener("input", event => {
+  state.name = cleanName(event.target.value);
+  if (state.name) setNameError("");
+  if (state.graded) byId("result-student-name").textContent = state.name || "Belum diisi";
+  save();
+});
+
+byId("chapters").addEventListener("click", event => {
+  const chapter = event.target.closest("[data-chapter]");
+  if (chapter) goTo(questions.findIndex(question => question.chapter === Number(chapter.dataset.chapter)));
+});
+byId("numbers").addEventListener("click", event => {
+  const button = event.target.closest("[data-question]");
+  if (button) goTo(Number(button.dataset.question));
+});
+byId("question").addEventListener("click", event => {
+  const button = event.target.closest("[data-move]");
+  if (button) goTo(state.active + Number(button.dataset.move));
+  if (event.target.closest("[data-check]")) checkAnswers();
+});
+byId("question").addEventListener("change", event => {
+  if (state.graded || event.target.name !== "answer") return;
+  state.answers[state.active] = Number(event.target.value);
+  save();
+  renderNavigation();
+  setStatus("");
+});
+byId("submit").addEventListener("click", checkAnswers);
+function checkAnswers() {
+  const firstBlank = state.answers.indexOf(null);
+  if (firstBlank !== -1) {
+    goTo(firstBlank);
+    setStatus(`Masih ada ${state.answers.filter(answer => answer === null).length} soal kosong. Lanjutkan dari soal ${firstBlank + 1}.`);
+    return;
+  }
+  state.name = cleanName(byId("student-name").value);
+  if (!state.name) {
+    setStatus("");
+    setNameError("Isi nama siswa untuk melihat hasil latihan.");
+    byId("student-name").focus();
+    return;
+  }
+  byId("student-name").value = state.name;
+  setNameError("");
+  state.graded = true;
+  save();
+  setStatus("");
+  renderQuestion();
+  renderNavigation();
+  renderResult();
+  byId("result-title").focus();
+}
+byId("result").addEventListener("click", event => {
+  if (event.target.id === "review-open") {
+    byId("review").hidden = false;
+    byId("review-open").setAttribute("aria-expanded", "true");
+    renderReview("all");
+    byId("review-title").focus();
+    return;
+  }
+  if (event.target.id !== "restart" || !window.confirm("Mulai ulang dan hapus nama serta jawaban latihan ini?")) return;
+  state = blank();
+  byId("student-name").value = "";
+  byId("review").hidden = true;
+  byId("review-list").innerHTML = "";
+  setNameError("");
+  save();
+  renderResult();
+  goTo(0);
+  byId("student-name").focus();
+});
+byId("review-filters").addEventListener("click", event => {
+  const button = event.target.closest("[data-review-filter]");
+  if (button) renderReview(button.dataset.reviewFilter);
+});
+byId("review-close").addEventListener("click", () => {
+  byId("review").hidden = true;
+  byId("review-open").setAttribute("aria-expanded", "false");
+  byId("review-open").focus();
+});
+byId("teacher-open").addEventListener("click", () => byId("teacher").showModal());
+byId("teacher-close").addEventListener("click", () => byId("teacher").close());
+byId("print").addEventListener("click", () => window.print());
+
+const blueprintRows = chapters.map(chapter => {
+  const inChapter = questions.filter(question => question.chapter === chapter.number);
+  const lots = inChapter.filter(question => group(question) === "LOTS").length;
+  return `<tr><td>Bab ${chapter.number} · ${html(chapter.short)}</td><td>${inChapter[0].number}–${inChapter.at(-1).number}</td><td>${lots}</td><td>${inChapter.length - lots}</td></tr>`;
+});
+const lotsTotal = questions.filter(question => group(question) === "LOTS").length;
+byId("blueprint").innerHTML = `<table><thead><tr><th scope="col">Materi</th><th scope="col">Nomor</th><th scope="col">LOTS</th><th scope="col">HOTS</th></tr></thead><tbody>${blueprintRows.join("")}</tbody><tfoot><tr><th scope="row">Total</th><td>${questions.length} soal</td><td>${lotsTotal}</td><td>${questions.length - lotsTotal}</td></tr></tfoot></table>`;
+byId("teacher-key").innerHTML = `<table><thead><tr><th scope="col">No.</th><th scope="col">Level</th><th scope="col">Kunci</th><th scope="col">Pembahasan dan rujukan</th></tr></thead><tbody>${questions.map(question =>
+  `<tr><td>${question.number}</td><td>${group(question)} ${question.level}</td><td>${alphabet[question.key]}</td><td>${html(question.explanation)}<br><small>${html(question.source)}</small></td></tr>`).join("")}</tbody></table>`;
+byId("print-sheet").innerHTML = `
+  <h1>Latihan Matematika Kelas III SD · Bab 1–3</h1>
+  <p>Nama ........................................................... &nbsp; Kelas .................... &nbsp; Tanggal ....................</p>
+  <p>Pilih satu jawaban yang paling tepat untuk setiap soal.</p>
+  ${chapters.map(chapter => `<section><h2>${html(chapter.name)}</h2>${questions.filter(question => question.chapter === chapter.number).map(question =>
+    `<div class="print-question"><strong>Soal ${question.number}</strong>${stimulusFor(question, true)}<p>${html(question.prompt)}</p>
+    <ol type="A">${question.options.map(option => `<li>${html(option)}</li>`).join("")}</ol></div>`).join("")}</section>`).join("")}`;
+renderQuestion();
+renderNavigation();
+renderResult();
+</script>
+</body>
+</html>
