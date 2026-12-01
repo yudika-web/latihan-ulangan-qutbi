@@ -1,6 +1,8 @@
 const RESULT_SHEET = 'Hasil';
 const SHEET_ID_PROPERTY = 'QUTBI_SPREADSHEET_ID';
 const BANKS = {
+  "matematika-paket-2": { subject: "Matematika · Paket 2", key: "BACCABCABACBACABABCACBABCACBCB",
+    shortKeys: ["7.064", "90", "Rp6.500", "2.533", "39", "30", "12", "8/14", "12", "9/15"] },
   matematika: { subject: 'Matematika', key: 'ACBABCBCABCAABCBACBACABCABACCB' },
   pjok: { subject: 'PJOK', key: 'BACBCABABCBACABCCABBACCBAABACABCBCACBCAABBABABCACC' }
 };
@@ -34,7 +36,7 @@ function setupQutbi() {
 }
 
 function doGet() {
-  return json_({ service: 'qutbi-results', version: 1 });
+  return json_({ service: 'qutbi-results', version: 2 });
 }
 
 function doPost(event) {
@@ -54,10 +56,10 @@ function doPost(event) {
   const bank = BANKS[data.bank];
   const id = data.id;
   const name = typeof data.name === 'string' ? data.name.trim() : '';
-  const answers = data.answers;
+  const result = gradeAnswers_(bank, data.answers);
   if (typeof id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)
       || !name || name.length > 100 || /[\u0000-\u001f\u007f]/.test(name)
-      || typeof answers !== 'string' || answers.length !== bank.key.length || /[^ABC]/.test(answers)) {
+      || !result) {
     return json_({ ok: false, error: 'invalid' });
   }
 
@@ -76,12 +78,11 @@ function doPost(event) {
       if (match) return json_({ ok: true, id: id });
     }
 
-    const correct = Array.from(answers).filter((answer, index) => answer === bank.key[index]).length;
-    const total = bank.key.length;
+    const { correct, total, answers, key } = result;
     const score = Math.round(correct * 10000 / total) / 100;
     sheet.appendRow([
       new Date(), bank.subject, "'" + name, correct, total - correct, total, score,
-      Array.from(answers).join(' '), Array.from(bank.key).join(' '), id
+      answers, key, id
     ]);
     SpreadsheetApp.flush();
     return json_({ ok: true, id: id });
@@ -95,4 +96,47 @@ function doPost(event) {
 
 function json_(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function gradeAnswers_(bank, submitted) {
+  const pgKeys = Array.from(bank.key);
+  if (!bank.shortKeys) {
+    if (typeof submitted !== 'string' || submitted.length !== pgKeys.length || /[^ABC]/.test(submitted)) return null;
+    return {
+      total: pgKeys.length,
+      correct: Array.from(submitted).filter((answer, i) => answer === pgKeys[i]).length,
+      answers: Array.from(submitted).join(' '),
+      key: pgKeys.join(' ')
+    };
+  }
+
+  const key = pgKeys.concat(bank.shortKeys);
+  if (!Array.isArray(submitted) || submitted.length !== key.length) return null;
+  const pgAnswers = submitted.slice(0, pgKeys.length);
+  const shortAnswers = submitted.slice(pgKeys.length);
+  if (!pgAnswers.every(answer => typeof answer === 'string' && /^[ABC]$/.test(answer))
+      || !shortAnswers.every(answer => typeof answer === 'string' && answer.trim() && answer.length <= 24
+        && !/[\u0000-\u001f\u007f]/.test(answer))) return null;
+  const pgCorrect = pgAnswers.filter((answer, i) => answer === pgKeys[i]).length;
+  const shortCorrect = shortAnswers.filter((answer, i) => isMathAnswerCorrect(answer, bank.shortKeys[i])).length;
+  return {
+    total: key.length,
+    correct: pgCorrect + shortCorrect,
+    answers: JSON.stringify(submitted),
+    key: JSON.stringify(key)
+  };
+}
+function isMathAnswerCorrect(answer, key) {
+  const text = String(answer).trim();
+  if (key.includes("/")) {
+    const fraction = /^(\d{1,4})\s*\/\s*(\d{1,4})$/.exec(text);
+    if (!fraction || Number(fraction[2]) === 0) return false;
+    const [numerator, denominator] = key.split("/").map(Number);
+    return Number(fraction[1]) * denominator === Number(fraction[2]) * numerator;
+  }
+
+  const rupiah = key.startsWith("Rp");
+  const number = rupiah ? text.replace(/^rp\.?\s*/i, "").replace(/,00$/, "") : text;
+  if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(number)) return false;
+  return Number(number.replace(/\./g, "")) === Number(key.replace(/^Rp|\./g, ""));
 }

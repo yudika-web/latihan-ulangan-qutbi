@@ -10,7 +10,7 @@ window.QutbiResults = {
     return {id: submission.id, name: submission.name, sent: submission.sent === true};
   },
 
-  connect({bank, alphabet, getState, save}) {
+  connect({bank, alphabet, getState, save, encodeAnswers = answers => answers.map(index => alphabet[index]).join("")}) {
     const endpoint = "https://script.google.com/macros/s/AKfycby02YJB3xdIVi_1MoMJNs1i_E3DM4ygo0UtbBqD6o7TcPTxeHEGTgRRTjM57y0SFERP/exec";
     let inFlight = null;
     let failed = null;
@@ -59,7 +59,7 @@ window.QutbiResults = {
         bank,
         id: submission.id,
         name: submission.name,
-        answers: state.answers.map(index => alphabet[index]).join(""),
+        answers: encodeAnswers(state.answers),
       };
       inFlight = submission.id;
       failed = null;

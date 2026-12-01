@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e34">
+<title>Latihan Matematika Kelas III SD · Paket 2</title>
+<style>
+:root{color-scheme:light;--bg:#f2f1e9;--paper:#fffefa;--ink:#193d33;--muted:#4d6259;--line:#d7e2d8;--soft:#e9f1e7;--accent:#dbed98;--dark:#143e34;--red:#a43333;--red-bg:#fff0ee;--shadow:0 12px 34px #193d3310}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.48}
+a{color:inherit}
+:focus-visible{outline:3px solid #2b705a;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1176px;margin:0 auto;padding-inline:clamp(16px,4vw,42px)}
+.mast{background:var(--dark);color:#fff}
+.mast .shell{padding-top:20px;padding-bottom:35px}
+.topline,.hero,.actions,.panel-head,.progress-line,.card-bottom,.section-intro,.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{margin:0;font-weight:750;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.hero{align-items:end}
+.hero h1{font-size:clamp(2.02rem,5.4vw,3.55rem);letter-spacing:-.055em;line-height:1.06;margin:24px 0 8px}
+.hero p{margin:0;color:#e1eddf}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;padding:9px 15px;font-weight:700;font-size:.92rem}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn-primary{background:var(--dark);color:white;border-color:var(--dark)}
+.btn-primary:hover:not(:disabled){background:#22624e}
+.mast .btn{background:#214e43;border-color:#53796e;color:#fff}
+.mast .btn:hover{background:#316357}
+.mast :focus-visible{outline-color:var(--accent)}
+main.shell{padding-block:24px 42px}
+.identity{margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:4px 20px;align-items:center}
+.identity label{display:block;font-size:1.05rem;font-weight:740}
+.identity p{margin:3px 0 0;color:var(--muted);font-size:.89rem}
+.identity input{min-width:0;width:100%;min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.identity input[aria-invalid=true]{border-color:var(--red)}
+.identity .name-error{color:var(--red);font-weight:650;grid-column:2}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}
+.chapter{min-width:0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:730}
+.chapter small{display:block;color:var(--muted);font-size:.74rem}
+.chapter[aria-current=true]{background:var(--soft);border-color:#467a62}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);box-shadow:var(--shadow)}
+.panel h2,.panel h3,.panel p{margin-top:0}
+.section-intro{margin:0 0 12px;align-items:baseline}
+.section-intro h2{font-size:clamp(1rem,2.1vw,1.15rem);margin:0}
+.section-intro span{color:var(--muted);font-size:.81rem;font-weight:680}
+.question fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.question legend{margin:0 0 16px;padding:0;font-weight:720;font-size:clamp(1.14rem,2.3vw,1.43rem);line-height:1.38;letter-spacing:-.012em}
+.stimulus{margin:0 0 16px}
+.stimulus img{display:block;width:100%;max-width:580px;height:auto;border:1px solid var(--line);border-radius:10px}
+.stimulus figcaption{margin-top:5px;font-size:.78rem;color:var(--muted)}
+.options{display:grid;gap:8px}
+.option{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:53px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;cursor:pointer}
+.option:hover{border-color:#6c947b}
+.option:has(input:checked){background:var(--soft);border-color:#467a62}
+.option:has(input:focus-visible){outline:3px solid #2b705a;outline-offset:2px}
+.option input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.letter{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:750;background:#f0f3ee}
+.option:has(input:checked) .letter,.option.correct .letter{background:var(--dark);color:white;border-color:var(--dark)}
+.option.correct{background:#e8f4e8;border-color:#4c8769;cursor:default}
+.option.wrong:has(input:checked){background:var(--red-bg);border-color:#cd8181;cursor:default}
+.option.wrong:has(input:checked) .letter{background:var(--red);border-color:var(--red);color:white}
+.option:has(:disabled){cursor:default}
+.answer-note{background:var(--soft);border-radius:10px;padding:11px 13px;margin:14px 0 0!important}
+.answer-note strong{display:block;margin-bottom:3px}
+.card-bottom{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
+.side{position:sticky;top:12px;padding:16px}
+.side h2{font-size:1rem;margin:0}
+.progress-line{font-size:.87rem;margin-top:10px}
+progress{appearance:none;width:100%;height:9px;margin:8px 0 14px;border:0;background:var(--soft);border-radius:12px;display:block;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--soft);border-radius:12px}
+progress::-webkit-progress-value{background:#427d5c;border-radius:12px}
+progress::-moz-progress-bar{background:#427d5c;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.jump{height:35px;padding:0;background:#fff;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:.8rem}
+.jump:hover{border-color:#467a62}
+.jump.done{background:var(--soft);border-color:#88a992}
+.jump.wrong{background:var(--red-bg);border-color:#cb8b8b;color:#842525}
+.jump[aria-current=true]{outline:2px solid var(--dark);outline-offset:0}
+.side>.btn{width:100%}
+.status{margin:10px 0 0!important;color:var(--red);font-weight:650;font-size:.88rem}
+.result{margin:0 0 18px}
+.result h2{margin-bottom:4px}
+.result p{margin-bottom:8px;color:var(--muted)}
+.result-top{align-items:flex-start}
+#result-student-name{overflow-wrap:anywhere}
+.score{font-size:2.2rem;line-height:1;font-weight:820;letter-spacing:-.04em}
+.score span{font-size:1rem;letter-spacing:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:9px;padding:9px;font-size:.83rem}
+.stats strong{display:block;font-size:1.03rem}
+.review{margin:0 0 18px}
+.review h2{margin:0}
+.review-filters{margin:14px 0 10px;justify-content:flex-start;gap:7px}
+.review-filters .btn[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.review-list{display:grid;gap:6px}
+.review-item{margin:0;border:1px solid var(--line);border-radius:9px;background:#fff}
+.review-item summary{padding:10px 12px}
+.review-mark{display:inline-block;margin-inline:4px 6px;padding:1px 7px;border-radius:5px;background:#e8f4e8;color:#235c41;font-size:.8rem}
+.review-item.is-wrong .review-mark{background:var(--red-bg);color:#842525}
+.review-body{padding:2px 14px 10px}
+.review-body p{margin:4px 0 8px}
+.review-body .stimulus img{max-width:420px}
+.empty-review{margin:8px 0!important;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--paper);max-width:min(760px,calc(100% - 24px));width:100%;max-height:88vh;padding:clamp(14px,3vw,24px);box-shadow:0 15px 60px #0003}
+dialog::backdrop{background:#10332999}
+dialog h2{margin:0}
+dialog h3{margin:17px 0 6px}
+dialog p{margin:9px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.table-wrap{overflow:auto}
+details{margin-top:11px}
+summary{cursor:pointer;font-weight:700}
+#print-sheet{display:none}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(max-width:470px){
+  .chapters,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .identity{grid-template-columns:minmax(0,1fr);gap:8px}
+  .identity .name-error{grid-column:1}
+  .chapter{padding:7px 9px}
+  .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .jump{height:38px}
+  .hero h1{margin-top:22px}
+  .mast .shell{padding-bottom:23px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font-size:10.5pt}
+  .mast,main.shell,dialog,noscript{display:none!important}
+  #print-sheet{display:block}
+  #print-sheet h1{font-size:18pt;margin:0 0 4pt}
+  #print-sheet h2{font-size:13pt;margin:13pt 0 5pt;break-after:avoid}
+  #print-sheet p{margin:0 0 4pt}
+  .print-question{break-inside:avoid;margin-bottom:8pt}
+  .print-question ol{margin:3pt 0 0;padding-left:23pt}
+  .print-question img{width:65mm;max-width:100%;height:auto;display:block;margin:4pt 0}
+}
+.image-instruction{margin:0 0 8px;color:var(--muted)}.situation{padding:12px 16px;border-left:4px solid #73925d;background:#f1f5ec;margin:0 0 14px;border-radius:4px;line-height:1.5}.situation strong{font-size:.85em}.situation p{margin:3px 0}.stimulus img{max-width:660px;max-height:370px;object-fit:contain;background:#fff}.print-question>strong{display:block;margin:3pt 0}.print-question img{object-fit:contain;max-height:52mm}.print-question .situation{padding:4pt 8pt;margin:3pt 0}.print-question img[alt^="Lima tahap"],.print-question img[alt^="Empat jajaran"]{width:100mm;max-height:70mm}
+
+.chapters,.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subject-home{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:470px){.chapters,.stats{grid-template-columns:minmax(0,1fr)}}
+@media print{.print-question img{width:80mm}}
+
+.send-result{margin-top:14px}
+.send-result p{margin-bottom:6px}
+#student-name[readonly]{background:#f1f5ef}
+@media print{#bank-loading{display:none!important}}
+
+.chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.short-answer{display:block;margin-bottom:5px;font-weight:700}
+.short-input{width:min(100%,23rem);min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.short-input[readonly]{background:var(--soft)}
+@media(max-width:760px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="shell">
+    <div class="topline">
+      <p class="brand">Matematika · Kelas III SD</p>
+      <div class="actions">
+        <a class="btn subject-home" href="./">Pilih mata pelajaran</a>
+        <button class="btn" id="print" type="button">Cetak soal</button>
+        <button class="btn" id="teacher-open" type="button">Kisi-kisi &amp; kunci</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Latihan Matematika Paket 2</h1>
+        <p>30 pilihan ganda A–C · 10 isian singkat · <span id="illustrated-count"></span> soal bergambar</p>
+      </div>
+    </div>
+  </div>
+</header>
+<noscript><p class="shell">Aktifkan JavaScript di browser untuk membuka latihan ini.</p></noscript>
+<main class="shell">
+  <section class="panel identity" aria-labelledby="student-label">
+    <div>
+      <label for="student-name" id="student-label">Nama siswa</label>
+      <p id="name-hint">Isi nama dan jawab semua soal. Saat hasil diperiksa, nama dan jawaban dikirim ke rekap guru.</p>
+    </div>
+    <input type="text" id="student-name" name="student-name" maxlength="100" autocomplete="name"
+      placeholder="Masukkan nama lengkap" aria-describedby="name-hint name-error" required>
+    <p class="name-error" id="name-error" role="status" hidden></p>
+  </section>
+  <nav class="chapters" id="chapters" aria-label="Pilih bab"></nav>
+  <section class="panel result" id="result" aria-labelledby="result-title" hidden></section>
+  <section class="panel review" id="review" aria-labelledby="review-title" hidden>
+    <div class="panel-head">
+      <h2 id="review-title" tabindex="-1">Tinjauan jawaban</h2>
+      <button type="button" class="btn" id="review-close">Tutup tinjauan</button>
+    </div>
+    <div class="actions review-filters" id="review-filters" role="group" aria-label="Filter jawaban">
+      <button type="button" class="btn" data-review-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="btn" data-review-filter="correct" aria-pressed="false">Benar</button>
+      <button type="button" class="btn" data-review-filter="wrong" aria-pressed="false">Salah</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </section>
+  <div class="layout">
+    <section class="panel question" id="question" aria-label="Soal aktif"></section>
+    <aside class="panel side" aria-labelledby="nav-title">
+      <div class="panel-head"><h2 id="nav-title">Nomor soal</h2></div>
+      <div class="progress-line"><span>Terjawab</span><strong id="progress-text">0 / 40</strong></div>
+      <progress id="progress" max="40" value="0" aria-label="Soal terjawab"></progress>
+      <nav class="grid" id="numbers" aria-label="Lompat ke soal"></nav>
+      <button class="btn btn-primary" id="submit" type="button">Periksa hasil</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </aside>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="teacher-title">
+  <div class="topline">
+    <h2 id="teacher-title">Kisi-kisi dan kunci</h2>
+    <button class="btn" id="teacher-close" type="button" autofocus>Tutup</button>
+  </div>
+  <p>Setiap jawaban benar bernilai 2,5 poin. Pecahan senilai diterima pada isian yang meminta hasil dalam bentuk pecahan.</p>
+  <div class="table-wrap" id="blueprint"></div>
+  <p>Soal mencakup Bilangan Cacah dan Uang, Operasi Hitung dan Pola Bilangan, serta Pecahan.</p>
+  <details><summary>Lihat kunci, pembahasan, dan rujukan soal</summary>
+    <div class="table-wrap" id="teacher-key"></div>
+  </details>
+</dialog>
+<section id="print-sheet" aria-label="Lembar cetak"></section>
+<script src="hasil.js"></script>
+<script src="jawaban-matematika.js"></script>
+<script>
+"use strict";
+const mathConfig = {"bank":"matematika-paket-2","storageKey":"matematika-kelas3-bab1-3-paket-2","printTitle":"Latihan Matematika Kelas III SD · Paket 2"};
+const chapters = [{"number":1,"name":"Bab 1 · Bilangan Cacah dan Uang","short":"Bilangan Cacah dan Uang"},{"number":2,"name":"Bab 2 · Operasi Hitung dan Pola Bilangan","short":"Operasi Hitung dan Pola Bilangan"},{"number":3,"name":"Bab 3 · Pecahan","short":"Pecahan"}];
+const questions = [{"number":1,"chapter":1,"level":"C1","prompt":"Bilangan 6.205 dibaca ….","options":["enam ribu dua puluh lima","enam ribu dua ratus lima","enam ribu dua ratus lima puluh"],"key":1,"explanation":"Angka 6 menempati ribuan, 2 ratusan, dan 5 satuan."},{"number":2,"chapter":1,"level":"C2","prompt":"Pada bilangan 5.409, angka 4 menempati tempat ….","options":["ratusan","ribuan","puluhan"],"key":0,"explanation":"Dari kanan ke kiri, angka 9 satuan, 0 puluhan, 4 ratusan, dan 5 ribuan."},{"number":3,"chapter":1,"level":"C2","prompt":"Lihat gambar. Bilangan yang sesuai dengan blok nilai tempat adalah ….","options":["2.053","2.530","2.503"],"key":2,"explanation":"Ada 2 ribuan, 5 ratusan, 0 puluhan, dan 3 satuan. Jumlahnya 2.503.","figure":"place2"},{"number":4,"chapter":1,"level":"C2","prompt":"Nilai angka 6 pada bilangan 6.314 adalah ….","options":["600","60","6.000"],"key":2,"explanation":"Angka 6 berada di tempat ribuan, sehingga nilainya 6 × 1.000."},{"number":5,"chapter":1,"level":"C2","prompt":"Bilangan manakah yang paling kecil?","options":["5.270","5.702","5.720"],"key":0,"explanation":"Kelompok ribuannya sama. Angka ratusan 2 lebih kecil daripada 7."},{"number":6,"chapter":1,"level":"C2","prompt":"Urutan bilangan dari terbesar ke terkecil adalah ….","options":["4.816, 4.861, 4.681","4.861, 4.816, 4.681","4.681, 4.816, 4.861"],"key":1,"explanation":"4.861 dan 4.816 memiliki 8 ratusan. Di antara keduanya, 4.861 memiliki angka puluhan lebih besar."},{"number":7,"chapter":1,"level":"C3","prompt":"Bilangan manakah yang lebih dari 5.625 dan kurang dari 5.652?","options":["5.624","5.653","5.642"],"key":2,"explanation":"Hanya 5.642 yang berada di antara kedua batas tersebut."},{"number":8,"chapter":1,"level":"C3","prompt":"Berapa jumlah nilai keempat kartu pada gambar?","options":["Rp27.000","Rp25.000","Rp29.000"],"key":0,"explanation":"Rp20.000 + Rp5.000 + Rp1.000 + Rp1.000 = Rp27.000.","figure":"money2"},{"number":9,"chapter":1,"level":"C3","prompt":"Ayu membeli pensil warna seharga Rp16.500. Ia membayar dengan Rp20.000. Berapa uang kembaliannya?","options":["Rp2.500","Rp3.500","Rp4.500"],"key":1,"explanation":"Kembalian diperoleh dari Rp20.000 − Rp16.500."},{"number":10,"chapter":1,"level":"C4","prompt":"Dengan uang Rp30.000, Bima akan membeli buku Rp12.000 dan penghapus Rp4.500. Ia juga ingin membeli penggaris Rp9.500. Berapa sisa uangnya jika ketiga barang dibeli?","options":["Rp4.000","Rp3.000","Rp5.000"],"key":0,"explanation":"Jumlah harga ketiga barang Rp26.000. Sisanya Rp30.000 − Rp26.000 = Rp4.000."},{"number":11,"chapter":2,"level":"C3","prompt":"Hasil dari 786 + 459 adalah ….","options":["1.235","1.255","1.245"],"key":2,"explanation":"786 + 400 = 1.186, lalu 1.186 + 59 = 1.245."},{"number":12,"chapter":2,"level":"C3","prompt":"Hasil dari 2.037 − 685 adalah ….","options":["1.252","1.352","1.452"],"key":1,"explanation":"2.037 − 600 = 1.437, lalu 1.437 − 85 = 1.352."},{"number":13,"chapter":2,"level":"C3","prompt":"Jika pola gambar berlanjut, berapa banyak kancing pada kotak keempat?","options":["6","5","7"],"key":0,"explanation":"Banyak kancing berkurang 2 setiap langkah: 12, 10, 8, lalu 6.","figure":"buttons2"},{"number":14,"chapter":2,"level":"C3","prompt":"Bilangan yang melengkapi pola 18, 24, 30, …, 42 adalah ….","options":["34","38","36"],"key":2,"explanation":"Setiap langkah bertambah 6, sehingga 30 + 6 = 36."},{"number":15,"chapter":2,"level":"C3","prompt":"Hasil dari 136 × 4 adalah ….","options":["544","524","564"],"key":0,"explanation":"100 × 4 = 400, 30 × 4 = 120, dan 6 × 4 = 24. Jumlahnya 544."},{"number":16,"chapter":2,"level":"C4","prompt":"Pembagian manakah yang hasilnya paling kecil?","options":["96 ÷ 8","77 ÷ 7","84 ÷ 6"],"key":1,"explanation":"Ketiga hasilnya adalah 11 untuk 77 ÷ 7, 12 untuk 96 ÷ 8, dan 14 untuk 84 ÷ 6."},{"number":17,"chapter":2,"level":"C3","prompt":"Hasil dari 168 ÷ (31 − 17) adalah ….","options":["12","14","16"],"key":0,"explanation":"Hitung dalam kurung dahulu. Karena 31 − 17 = 14, maka 168 ÷ 14 = 12."},{"number":18,"chapter":2,"level":"C3","prompt":"Hasil dari 125 + 36 × 4 adalah ….","options":["244","269","644"],"key":1,"explanation":"Kerjakan perkalian dahulu: 36 × 4 = 144. Lalu 125 + 144 = 269."},{"number":19,"chapter":2,"level":"C3","prompt":"Bilangan yang tepat untuk mengisi kotak pada 320 ÷ □ = 8 adalah ….","options":["30","48","40"],"key":2,"explanation":"320 ÷ 8 = 40. Periksa dengan 40 × 8 = 320."},{"number":20,"chapter":2,"level":"C4","prompt":"Empat kotak masing-masing berisi 28 kelereng. Sebanyak 16 kelereng disimpan. Sisanya dibagi rata kepada 8 anak. Berapa kelereng yang diterima setiap anak?","options":["12","14","16"],"key":0,"explanation":"Ada 4 × 28 = 112 kelereng. Setelah 16 disimpan, 96 kelereng dibagi kepada 8 anak. Tiap anak mendapat 12."},{"number":21,"chapter":3,"level":"C2","prompt":"Persegi panjang pada gambar terbagi menjadi 10 bagian sama besar. Pecahan bagian yang diarsir, dengan penyebut 10, adalah ….","options":["4/6","6/10","4/10"],"key":2,"explanation":"Ada 4 petak diarsir dari 10 petak sama besar.","figure":"grid2"},{"number":22,"chapter":3,"level":"C2","prompt":"Perbandingan pecahan manakah yang benar?","options":["1/7 > 1/5","1/5 > 1/9","1/9 > 1/7"],"key":1,"explanation":"Untuk pembilang yang sama, penyebut lebih kecil menunjukkan bagian yang lebih besar."},{"number":23,"chapter":3,"level":"C2","prompt":"Urutan pecahan dari yang terkecil ke yang terbesar adalah ….","options":["2/11, 5/11, 8/11","8/11, 5/11, 2/11","2/11, 8/11, 5/11"],"key":0,"explanation":"Ketiga penyebutnya 11. Susun pembilang dari terkecil, yaitu 2, 5, lalu 8."},{"number":24,"chapter":3,"level":"C2","prompt":"Pecahan yang senilai dengan 3/4 adalah ….","options":["6/7","6/8","3/8"],"key":1,"explanation":"Kalikan pembilang dan penyebut 3/4 dengan 2."},{"number":25,"chapter":3,"level":"C3","prompt":"Lihat dua pita pada gambar. Berapa jumlah bagian yang diarsir jika dinyatakan dengan penyebut 8?","options":["7/16","6/8","7/8"],"key":2,"explanation":"Pita pertama menunjukkan 3/8 dan pita kedua 4/8. Hasilnya 7/8.","figure":"add2"},{"number":26,"chapter":3,"level":"C3","prompt":"Lihat gambar. Setelah dua petak biru dicoret, berapa pecahan bagian biru yang belum dicoret, dengan penyebut 10?","options":["5/10","5/8","2/10"],"key":0,"explanation":"Semula ada 7 petak biru dari 10. Kurangi 2 petak yang dicoret, sehingga tersisa 5 dari 10.","figure":"subtract2"},{"number":27,"chapter":3,"level":"C3","prompt":"Hasil dari 2/13 + 5/13 + 4/13 adalah ….","options":["10/13","11/39","11/13"],"key":2,"explanation":"Jumlahkan pembilang 2 + 5 + 4 = 11. Penyebut tetap 13."},{"number":28,"chapter":3,"level":"C3","prompt":"Hasil dari 14/17 − 6/17 − 3/17 adalah ….","options":["7/17","5/17","8/17"],"key":1,"explanation":"Kurangi pembilang dari kiri ke kanan: 14 − 6 − 3 = 5. Penyebut tetap 17."},{"number":29,"chapter":3,"level":"C3","prompt":"Di dalam wadah ada 4 kelereng biru dan 6 kelereng kuning. Jika jumlah semua kelereng menjadi penyebut, berapa pecahan yang menunjukkan bagian kelereng kuning?","options":["4/10","6/4","6/10"],"key":2,"explanation":"Jumlah kelereng adalah 4 + 6 = 10. Enam di antaranya berwarna kuning."},{"number":30,"chapter":3,"level":"C4","prompt":"Sebuah jeriken air semula penuh. Pagi hari, 3/12 dari isi semula dipakai untuk menyiram tanaman. Sore hari, 4/12 dari isi semula dipakai lagi. Berapa bagian air yang tersisa?","options":["7/12","5/12","8/12"],"key":1,"explanation":"Bagian yang dipakai 3/12 + 4/12 = 7/12. Bagian tersisa 12/12 − 7/12 = 5/12."},{"number":31,"chapter":1,"level":"C2","prompt":"Tuliskan lambang bilangan dari tujuh ribu enam puluh empat.","key":"7.064","explanation":"Tujuh ribu + enam puluh + empat = 7.064."},{"number":32,"chapter":1,"level":"C2","prompt":"Berapa nilai angka 9 pada bilangan 4.092?","key":"90","explanation":"Angka 9 menempati puluhan. Nilainya 9 × 10 = 90."},{"number":33,"chapter":1,"level":"C3","prompt":"Rara membayar Rp25.000 untuk tas seharga Rp18.500. Tuliskan uang kembaliannya dalam rupiah.","key":"Rp6.500","explanation":"Rp25.000 − Rp18.500 = Rp6.500."},{"number":34,"chapter":2,"level":"C3","prompt":"Hitung 1.874 + 659.","key":"2.533","explanation":"1.874 + 600 = 2.474. Tambah 59 menghasilkan 2.533."},{"number":35,"chapter":2,"level":"C3","prompt":"Isi bilangan yang hilang pada pola 54, 49, 44, …, 34.","key":"39","explanation":"Setiap suku berkurang 5, sehingga 44 − 5 = 39."},{"number":36,"chapter":2,"level":"C3","prompt":"Hitung (720 − 480) ÷ 8.","key":"30","explanation":"720 − 480 = 240. Kemudian 240 ÷ 8 = 30."},{"number":37,"chapter":2,"level":"C3","prompt":"Tiga rak masing-masing berisi 24 buku. Jumlah semua buku dibagi rata ke 6 kotak. Berapa buku di setiap kotak?","key":"12","explanation":"Ada 3 × 24 = 72 buku. Setiap kotak berisi 72 ÷ 6 = 12 buku."},{"number":38,"chapter":3,"level":"C3","prompt":"Hitung 5/14 + 3/14. Tulis jawaban sebagai pecahan.","key":"8/14","explanation":"Jumlahkan pembilang: 5 + 3 = 8. Hasilnya 8/14, senilai dengan 4/7."},{"number":39,"chapter":3,"level":"C3","prompt":"Lengkapi pecahan senilai 3/5 = □/20. Tuliskan pembilang yang tepat.","key":"12","explanation":"Dari 5 ke 20 dikali 4, sehingga 3 × 4 = 12."},{"number":40,"chapter":3,"level":"C4","prompt":"Satu loyang kue utuh dipotong menjadi 15 bagian sama besar. Riko mengambil 4 bagian dan Sinta mengambil 2 bagian. Berapa pecahan bagian kue yang tersisa?","key":"9/15","explanation":"Ada 15 − 4 − 2 = 9 bagian tersisa. Pecahannya 9/15, senilai dengan 3/5."}];
+const figures = {"place2":{"src":"data:image/png;base64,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","alt":"Kolom ribuan berisi 2 kubus, ratusan 5 lempeng, puluhan kosong, dan satuan 3 kotak.","width":640,"height":183},"money2":{"src":"data:image/png;base64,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t2H6YvKs9prVfX8RMt5fCJjlozhR20//zsir8b2/09Hfja2xepw11J52DaNPu4Zf8SjOdrh1BFSXQH0j+mS24GL5tYK5gP/5ywjeKiG4BOob0efziANvVaEEzOxlBO9GPLjKhPZ6x96demPxCz6FapzZywj2w60lYHAJVI/ipiP/UZwuoHyxajAdqxer5gJq51c1NxQwuATOH8WN/EdxpWq713+dDHpN3yQloLg2Xg/exuHXsaJtvTuVgMFVRj3tmg67/mUlpsbeK01v4+gbT+G23p1KQKvh/uSF1HKw4+z0C6mV6GLDrRdSvRq7+kKqnXAIiIAIiIAIiIAIiIAIiID8rzj+VxwCIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACIiACOiqgbQPV8EYBbRuohjfW2HaR1fDbEw4BEdBBAe0aOB/cLKBdA+eDm2tst8jzwbcnHAIioDsChg20pmDL7F/EQGsKtsz+RYpsrcqtuBI7HS5GQFsKhkeNFdCWguFRY2tsq8rhUbcpXKyAUobsCY+fIKCUIXvC4yfUWP7e2RMef5vCJRlol6WgUQPtYgiXc4btCueqgYag7hhoDOdwiZ0OpyU9dcU/08946op/xnCulHjLwjlpoDmoIwbGhnO3xE6Hc9DAuKBOGJgQzt0SOx1uOeupZftOE8NZti85nOUCb2m45ah2IdzfFs6lsIT7O8MBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICj/AsKnebMIOCSQAAAAABJRU5ErkJggg==","alt":"Empat kartu uang bertuliskan Rp20.000, Rp5.000, Rp1.000, dan Rp1.000.","width":640,"height":158},"buttons2":{"src":"data:image/png;base64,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","alt":"Kotak pertama berisi 12 kancing, kotak kedua 10, kotak ketiga 8, dan kotak keempat bertanda tanya.","width":640,"height":172},"grid2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAACmBAMAAAC4iSMSAAAAD1BMVEX////z+Px6udo4cJIgOksChyhHAAABUElEQVR42u3dzQmDQBCA0VVswA7swXPAwlOEFdiCNiDm4MFTFkEG/953FQK+TLJzCKaok45UIgAIECBAAQQIEKAAAgQIUAABAgQogAABAhTA4KqQV20vea9zbwLfMoFpyL1nTdzVb+5WP74DHSIABRDgG07hlP79bG6ZYq+aQBO4Np501QQ6RAAKIECA1hiLtAm0SFukHSICCBAgQFmkTaBF2iItgAABAhRAi7RF2gRapE0gQIAABRCgRdoibQIt0iYQIECAAgjQGmORlkXaBDpEAGpvRcg/2nj0kwDee43JPsOqO+mqZ2f5CAMUQIAAAQogQIAABRAgQIAABRAgQIACCBAgQAEECBCgAAIECFAAAQIEKIAAAQIUQIAAAQogQIAABRAgQIACCBAgQHl2lgl85AT6DhRAgAABCiBAgAAFECBAgAIIECBAAQQIEKC2fnKeWA0icmoSAAAAAElFTkSuQmCC","alt":"Persegi panjang terdiri dari dua baris yang masing-masing berisi lima petak sama besar. Empat petak di baris atas diarsir.","width":640,"height":166},"add2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAB4BAMAAACQvV5NAAAAG1BMVEX////z+Pzw9fnP193L1Nt6udqqtr84cJIgOkvGKG8pAAABXUlEQVR42u3cMWrCUBjA8S/aoas3EE8gdHDtLbyJ1s2xpUuv0aM4FHoC8Rg6GDspSSiFhyl50d9/8vEcPn68mFiKxSh0TQMEAAECBCiAAAECFECAAAEKIECAAAUQIECAAggQIEABBAgQoAACBAhQAAECBCiAAAECFECAXfdQWy07nOTwkfLubCZ1Als9gfFVWz0dv6vL4bSxvV9Xl4/rl9r2a9r2Km3wtEmb2+1N6gS6iQAE6CaSbcUiPnf9ApxcXm0jIgbj87Lc/bLdZWmTNrddwrmewMbBKrd/bndZ2qTlP03uBAIECBCgbvFBevYcERHziCjfPUh7kJYH6Tv7DNxs+vDHBJcwQIAAAQogQIC+iWTY6S13wKL2S+b+Oyt5UpdwqydQbiIAAQIUQIAAAQogQIAABRAgQIACCBAgQAEECBCgAAIECFAAAQIEKIAAAQIEKIAAAQIUQID96we4JVCw6pIODwAAAABJRU5ErkJggg==","alt":"Dua pita ditambah. Pita kiri terbagi menjadi 8 petak dengan 3 petak diarsir. Pita kanan terbagi menjadi 8 petak dengan 4 petak diarsir.","width":640,"height":120},"subtract2":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAB9BAMAAADAcM/+AAAAElBMVEX////z+Px6udo4cJIgOkt/KC8NNEbiAAACxElEQVR42u3dTU4bQRCG4c/TPgC5QcQJWuICWeTYLHIBpJayR7mBOQAdsvCMp/88tgRRueS3NpZgLKFHr6FdA2L3TcxnZoIAQAABBJABEEAAAWQABBBAABkAAQQQQAZAAAEEkAEQQAABZAAEEEAAGQABBBBABkAAAQSQWWZ/1VUh3qPNCwXeTIH6+2fM//11fP2j4ROex0/4+f5rLPDj3BP4HsgPEQC/ZEL3kVg9bF0JoKTYQoVQPmxdCaCk0IUVj+3FNsFgkOD+2gt3D92HPt4kafDnnocvfUKWYmpeqEmSUgwtbKbAwaQmrMUpN98FF9jbLPDjcOYTh//+hCbB1alJ0CJAH8eYOsHVqU7QJEAfgBVU6VTJmgTo5CBdQpVOpaxNgE4AC6jaqZC1CdDLW7kVqnZaZY0C9AJ4gmqdTrJGAXo4SFcnltZpOeJYBehmGzMn2DvNCVoF6OIgXSTYOx0TNAvQzz4wS3HolBQMA3S0UE0KQ6csRbsAHQFm6WnolBTsAvS00k9HxZGsXYCeAPM5pyS7ALmpdC8H6eMZsFlNn97dWdxN8lfgfJDuJiyf5CC9+QUE6eVplGBU/h0DBV4OMHd3R5b1QrZL0A1gkJJGUFFZQ1kAe6cBVFiOMRHAiwGOoOJykA4AXg6wh1reBZslOLkKsIc6vQu2StDJQXrdFtQ309c1TD5zyqbA2qlJsFjDGCXo4yBdrqvKBMs9oFGCk7MA6wSrPaBNgi4A633pClUvom1+EE/eAiyhmkV04ld8rwlwhWrvhJgkOLkLcIXq7oRYJOgAMHcL+zT/im+74c8Gq/29g5dw6m6m5/Jh60oKnF+yXYLlw9aVAN76APjJ2V31X734e2EKtC2QoUAAAQSQARBAAAFkAAQQQAAZAAEEEEAGQAABBBBABkAAAQSQARBAAAFkAAQQQAAZAAEE8C7mH3Hy7EF1WAzBAAAAAElFTkSuQmCC","alt":"Pita berisi 10 petak yang sama besar. Tujuh petak pertama berwarna biru. Petak biru keenam dan ketujuh dicoret.","width":640,"height":125}};
+</script>
+<script src="matematika.js"></script>
+</body>
+</html>
