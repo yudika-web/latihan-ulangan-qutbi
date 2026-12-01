@@ -56,7 +56,7 @@ function imageFor(question, printable = false) {
 
 function stimulusFor(question, printable = false) {
   const intro = question.intro ? `<p class="image-instruction">${html(question.intro)}</p>` : "";
-  const situation = question.case ? `<div class="situation"><strong>Situasi latihan</strong><p>${html(question.case)}</p></div>` : "";
+  const situation = question.case ? `<div class="situation"><strong>${html(question.caseTitle || "Situasi latihan")}</strong><p>${html(question.case)}</p></div>` : "";
   return intro + situation + imageFor(question, printable);
 }
 

@@ -1,6 +1,8 @@
 const RESULT_SHEET = 'Hasil';
 const SHEET_ID_PROPERTY = 'QUTBI_SPREADSHEET_ID';
 const BANKS = {
+  "bahasa-indonesia": { subject: "Bahasa Indonesia", key: "AACBBACCBBAABCBCCABBCCABBAABCACACCBAABAC", shortLimit: 60,
+    shortKeys: [["ide pokok", "gagasan pokok", "gagasan utama", "pikiran pokok", "pikiran utama", "pokok pikiran", "ide utama"], ["narasumber", "nara sumber"], ["mencair", "meleleh"], ["keterangan tempat", "tempat", "keterangan lokasi", "lokasi"], ["tidak sombong", "rendah hati artinya tidak sombong", "tidak angkuh", "tidak tinggi hati", "tidak membanggakan diri", "tetap tidak sombong", "tidak menyombongkan diri"]] },
   ipas: { subject: "IPAS", key: "CCBACBABCBAACCABAABCBCAACCBAACABBCBABBAC", shortLimit: 60,
     shortKeys: [["hidung", "indra penciuman adalah hidung"], ["kulit", "indra peraba", "indera peraba", "peraba"], ["insang"], ["pertumbuhan", "tumbuh", "bertumbuh", "mengalami pertumbuhan"], ["berkembang biak", "perkembangbiakan", "reproduksi", "perkembang biakan", "berkembangbiak"], ["berudu", "kecebong", "berudu atau kecebong", "kecebong atau berudu"], ["pupa", "kepompong", "pupa atau kepompong", "kepompong atau pupa", "pupa kepompong", "kepompong pupa", "tahap pupa", "tahap kepompong"], ["in situ", "insitu", "pelestarian in situ", "pelestarian insitu", "konservasi in situ", "konservasi insitu"], ["reboisasi", "penghutanan kembali", "penghijauan kembali", "penanaman kembali", "penghijauan"], ["lateks", "latex", "getah karet", "getah pohon karet"]] },
   "matematika-paket-2": { subject: "Matematika · Paket 2", key: "BACCABCABACBACABABCACBABCACBCB",
@@ -38,7 +40,7 @@ function setupQutbi() {
 }
 
 function doGet() {
-  return json_({ service: 'qutbi-results', version: 3 });
+  return json_({ service: 'qutbi-results', version: 4 });
 }
 
 function doPost(event) {

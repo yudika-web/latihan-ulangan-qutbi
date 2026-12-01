@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e34">
+<title>Latihan Bahasa Indonesia Kelas III SD · Bab 1–4</title>
+<style>
+:root{color-scheme:light;--bg:#f2f1e9;--paper:#fffefa;--ink:#193d33;--muted:#4d6259;--line:#d7e2d8;--soft:#e9f1e7;--accent:#dbed98;--dark:#143e34;--red:#a43333;--red-bg:#fff0ee;--shadow:0 12px 34px #193d3310}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.48}
+a{color:inherit}
+:focus-visible{outline:3px solid #2b705a;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1176px;margin:0 auto;padding-inline:clamp(16px,4vw,42px)}
+.mast{background:var(--dark);color:#fff}
+.mast .shell{padding-top:20px;padding-bottom:35px}
+.topline,.hero,.actions,.panel-head,.progress-line,.card-bottom,.section-intro,.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{margin:0;font-weight:750;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.hero{align-items:end}
+.hero h1{font-size:clamp(2.02rem,5.4vw,3.55rem);letter-spacing:-.055em;line-height:1.06;margin:24px 0 8px}
+.hero p{margin:0;color:#e1eddf}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;padding:9px 15px;font-weight:700;font-size:.92rem}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn-primary{background:var(--dark);color:white;border-color:var(--dark)}
+.btn-primary:hover:not(:disabled){background:#22624e}
+.mast .btn{background:#214e43;border-color:#53796e;color:#fff}
+.mast .btn:hover{background:#316357}
+.mast :focus-visible{outline-color:var(--accent)}
+main.shell{padding-block:24px 42px}
+.identity{margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:4px 20px;align-items:center}
+.identity label{display:block;font-size:1.05rem;font-weight:740}
+.identity p{margin:3px 0 0;color:var(--muted);font-size:.89rem}
+.identity input{min-width:0;width:100%;min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.identity input[aria-invalid=true]{border-color:var(--red)}
+.identity .name-error{color:var(--red);font-weight:650;grid-column:2}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 18px}
+.chapter{min-width:0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:730}
+.chapter small{display:block;color:var(--muted);font-size:.74rem}
+.chapter[aria-current=true]{background:var(--soft);border-color:#467a62}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);box-shadow:var(--shadow)}
+.panel h2,.panel h3,.panel p{margin-top:0}
+.section-intro{margin:0 0 12px;align-items:baseline}
+.section-intro h2{font-size:clamp(1rem,2.1vw,1.15rem);margin:0}
+.section-intro span{color:var(--muted);font-size:.81rem;font-weight:680}
+.question fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.question legend{margin:0 0 16px;padding:0;font-weight:720;font-size:clamp(1.14rem,2.3vw,1.43rem);line-height:1.38;letter-spacing:-.012em}
+.stimulus{margin:0 0 16px}
+.stimulus img{display:block;width:100%;max-width:580px;height:auto;border:1px solid var(--line);border-radius:10px}
+.stimulus figcaption{margin-top:5px;font-size:.78rem;color:var(--muted)}
+.options{display:grid;gap:8px}
+.option{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:53px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;cursor:pointer}
+.option:hover{border-color:#6c947b}
+.option:has(input:checked){background:var(--soft);border-color:#467a62}
+.option:has(input:focus-visible){outline:3px solid #2b705a;outline-offset:2px}
+.option input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.letter{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:750;background:#f0f3ee}
+.option:has(input:checked) .letter,.option.correct .letter{background:var(--dark);color:white;border-color:var(--dark)}
+.option.correct{background:#e8f4e8;border-color:#4c8769;cursor:default}
+.option.wrong:has(input:checked){background:var(--red-bg);border-color:#cd8181;cursor:default}
+.option.wrong:has(input:checked) .letter{background:var(--red);border-color:var(--red);color:white}
+.option:has(:disabled){cursor:default}
+.answer-note{background:var(--soft);border-radius:10px;padding:11px 13px;margin:14px 0 0!important}
+.answer-note strong{display:block;margin-bottom:3px}
+.card-bottom{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
+.side{position:sticky;top:12px;padding:16px}
+.side h2{font-size:1rem;margin:0}
+.progress-line{font-size:.87rem;margin-top:10px}
+progress{appearance:none;width:100%;height:9px;margin:8px 0 14px;border:0;background:var(--soft);border-radius:12px;display:block;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--soft);border-radius:12px}
+progress::-webkit-progress-value{background:#427d5c;border-radius:12px}
+progress::-moz-progress-bar{background:#427d5c;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.jump{height:35px;padding:0;background:#fff;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:.8rem}
+.jump:hover{border-color:#467a62}
+.jump.done{background:var(--soft);border-color:#88a992}
+.jump.wrong{background:var(--red-bg);border-color:#cb8b8b;color:#842525}
+.jump[aria-current=true]{outline:2px solid var(--dark);outline-offset:0}
+.side>.btn{width:100%}
+.status{margin:10px 0 0!important;color:var(--red);font-weight:650;font-size:.88rem}
+.result{margin:0 0 18px}
+.result h2{margin-bottom:4px}
+.result p{margin-bottom:8px;color:var(--muted)}
+.result-top{align-items:flex-start}
+#result-student-name{overflow-wrap:anywhere}
+.score{font-size:2.2rem;line-height:1;font-weight:820;letter-spacing:-.04em}
+.score span{font-size:1rem;letter-spacing:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:9px;padding:9px;font-size:.83rem}
+.stats strong{display:block;font-size:1.03rem}
+.review{margin:0 0 18px}
+.review h2{margin:0}
+.review-filters{margin:14px 0 10px;justify-content:flex-start;gap:7px}
+.review-filters .btn[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.review-list{display:grid;gap:6px}
+.review-item{margin:0;border:1px solid var(--line);border-radius:9px;background:#fff}
+.review-item summary{padding:10px 12px}
+.review-mark{display:inline-block;margin-inline:4px 6px;padding:1px 7px;border-radius:5px;background:#e8f4e8;color:#235c41;font-size:.8rem}
+.review-item.is-wrong .review-mark{background:var(--red-bg);color:#842525}
+.review-body{padding:2px 14px 10px}
+.review-body p{margin:4px 0 8px}
+.review-body .stimulus img{max-width:420px}
+.empty-review{margin:8px 0!important;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--paper);max-width:min(760px,calc(100% - 24px));width:100%;max-height:88vh;padding:clamp(14px,3vw,24px);box-shadow:0 15px 60px #0003}
+dialog::backdrop{background:#10332999}
+dialog h2{margin:0}
+dialog h3{margin:17px 0 6px}
+dialog p{margin:9px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.table-wrap{overflow:auto}
+details{margin-top:11px}
+summary{cursor:pointer;font-weight:700}
+#print-sheet{display:none}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
+  .grid{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(max-width:470px){
+  .chapters,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .identity{grid-template-columns:minmax(0,1fr);gap:8px}
+  .identity .name-error{grid-column:1}
+  .chapter{padding:7px 9px}
+  .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .jump{height:38px}
+  .hero h1{margin-top:22px}
+  .mast .shell{padding-bottom:23px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#111;font-size:10.5pt}
+  .mast,main.shell,dialog,noscript{display:none!important}
+  #print-sheet{display:block}
+  #print-sheet h1{font-size:18pt;margin:0 0 4pt}
+  #print-sheet h2{font-size:13pt;margin:13pt 0 5pt;break-after:avoid}
+  #print-sheet p{margin:0 0 4pt}
+  .print-question{break-inside:avoid;margin-bottom:8pt}
+  .print-question ol{margin:3pt 0 0;padding-left:23pt}
+  .print-question img{width:65mm;max-width:100%;height:auto;display:block;margin:4pt 0}
+}
+.image-instruction{margin:0 0 8px;color:var(--muted)}.situation{padding:12px 16px;border-left:4px solid #73925d;background:#f1f5ec;margin:0 0 14px;border-radius:4px;line-height:1.5}.situation strong{font-size:.85em}.situation p{margin:3px 0}.stimulus img{max-width:660px;max-height:370px;object-fit:contain;background:#fff}.print-question>strong{display:block;margin:3pt 0}.print-question img{object-fit:contain;max-height:52mm}.print-question .situation{padding:4pt 8pt;margin:3pt 0}.print-question img[alt^="Lima tahap"],.print-question img[alt^="Empat jajaran"]{width:100mm;max-height:70mm}
+
+.chapters,.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subject-home{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:470px){.chapters,.stats{grid-template-columns:minmax(0,1fr)}}
+@media print{.print-question img{width:80mm}}
+
+.send-result{margin-top:14px}
+.send-result p{margin-bottom:6px}
+#student-name[readonly]{background:#f1f5ef}
+@media print{#bank-loading{display:none!important}}
+
+.chapters{grid-template-columns:repeat(5,minmax(0,1fr))}
+.short-answer{display:block;margin-bottom:5px;font-weight:700}
+.short-input{width:min(100%,23rem);min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.short-input[readonly]{background:var(--soft)}
+@media(max-width:835px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.figure-link{display:inline-block;margin-top:5px;color:var(--dark);font-size:.85rem;font-weight:680;text-underline-offset:.15em}
+.photo-sources{padding-bottom:32px;color:var(--muted);font-size:.86rem}
+.photo-sources details{padding-top:10px;border-top:1px solid var(--line)}
+.photo-sources li{margin-block:5px}
+.photo-print-credit{display:none}
+@media print{
+  #print-sheet .print-question img{width:118mm;max-height:53mm}
+  .photo-sources{padding:0}
+  .photo-sources details{display:none}
+  .photo-print-credit{display:block;margin-top:10pt}
+}
+
+.situation p{white-space:pre-line}
+@media print{.print-question .situation{font-size:10pt}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="shell">
+    <div class="topline">
+      <p class="brand">Bahasa Indonesia · Kelas III SD</p>
+      <div class="actions">
+        <a class="btn subject-home" href="./">Pilih mata pelajaran</a>
+        <button class="btn" id="print" type="button">Cetak soal</button>
+        <button class="btn" id="teacher-open" type="button">Kisi-kisi &amp; kunci</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Latihan Bahasa Indonesia Bab 1–4</h1>
+        <p>40 pilihan ganda A–C · 5 isian singkat · <span id="illustrated-count"></span> soal bergambar</p>
+      </div>
+    </div>
+  </div>
+</header>
+<noscript><p class="shell">Aktifkan JavaScript di browser untuk membuka latihan ini.</p></noscript>
+<main class="shell">
+  <section class="panel identity" aria-labelledby="student-label">
+    <div>
+      <label for="student-name" id="student-label">Nama siswa</label>
+      <p id="name-hint">Isi nama dan jawab semua soal. Saat hasil diperiksa, nama dan jawaban dikirim ke rekap guru.</p>
+    </div>
+    <input type="text" id="student-name" name="student-name" maxlength="100" autocomplete="name"
+      placeholder="Masukkan nama lengkap" aria-describedby="name-hint name-error" required>
+    <p class="name-error" id="name-error" role="status" hidden></p>
+  </section>
+  <nav class="chapters" id="chapters" aria-label="Pilih bab"></nav>
+  <section class="panel result" id="result" aria-labelledby="result-title" hidden></section>
+  <section class="panel review" id="review" aria-labelledby="review-title" hidden>
+    <div class="panel-head">
+      <h2 id="review-title" tabindex="-1">Tinjauan jawaban</h2>
+      <button type="button" class="btn" id="review-close">Tutup tinjauan</button>
+    </div>
+    <div class="actions review-filters" id="review-filters" role="group" aria-label="Filter jawaban">
+      <button type="button" class="btn" data-review-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="btn" data-review-filter="correct" aria-pressed="false">Benar</button>
+      <button type="button" class="btn" data-review-filter="wrong" aria-pressed="false">Salah</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </section>
+  <div class="layout">
+    <section class="panel question" id="question" aria-label="Soal aktif"></section>
+    <aside class="panel side" aria-labelledby="nav-title">
+      <div class="panel-head"><h2 id="nav-title">Nomor soal</h2></div>
+      <div class="progress-line"><span>Terjawab</span><strong id="progress-text">0 / 45</strong></div>
+      <progress id="progress" max="45" value="0" aria-label="Soal terjawab"></progress>
+      <nav class="grid" id="numbers" aria-label="Lompat ke soal"></nav>
+      <button class="btn btn-primary" id="submit" type="button">Periksa hasil</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </aside>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="teacher-title">
+  <div class="topline">
+    <h2 id="teacher-title">Kisi-kisi dan kunci</h2>
+    <button class="btn" id="teacher-close" type="button" autofocus>Tutup</button>
+  </div>
+  <p>Skor dihitung dari jumlah jawaban benar dibagi 45 lalu dikali 100. Isian dapat dijawab dengan kata atau frasa singkat sesuai pertanyaan.</p>
+  <div class="table-wrap" id="blueprint"></div>
+  <p>Materi mencakup kosakata, ide pokok, teks eksposisi, wawancara, puisi, ejaan, informasi dari gambar, dongeng, serta kalimat tanggapan dan saran.</p>
+  <details><summary>Lihat kunci, pembahasan, dan rujukan soal</summary>
+    <div class="table-wrap" id="teacher-key"></div>
+  </details>
+</dialog>
+<section id="print-sheet" aria-label="Lembar cetak"></section>
+<footer class="shell photo-sources" id="kredit-foto">
+  <details>
+    <summary>Kredit gambar stimulus</summary>
+    <ul>
+      <li><strong>Tinggi tanaman</strong> — <a href="https://commons.wikimedia.org/wiki/File:Seedling_in_soil.jpg">Picturesque64</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Foto dipotong dan dipadukan dengan grafik data latihan.</li>
+      <li><strong>Kambing</strong> — <a href="https://commons.wikimedia.org/wiki/File:Goat_feeding_on_green_grass.jpg">Yemi festus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Foto dipotong.</li>
+      <li><strong>Penanaman bibit</strong> — <a href="https://commons.wikimedia.org/wiki/File:Seedling_planting.jpg">USFS Region 5</a>, domain publik. Foto dipotong.</li>
+      <li><strong>Es di gelas</strong> — <a href="https://commons.wikimedia.org/wiki/File:Melting_icecubes.gif">Moussa</a>, domain publik. Dua bingkai dari foto selang waktu disusun menjadi satu panel.</li>
+    </ul>
+  </details>
+  <p class="photo-print-credit">Kredit foto tersedia di yudika-web.github.io/latihan-ulangan-qutbi/bahasa-indonesia.html#kredit-foto.</p>
+</footer>
+<script src="hasil.js"></script>
+<script src="jawaban-ipas.js"></script>
+<script>
+"use strict";
+const quizConfig = {"bank":"bahasa-indonesia","storageKey":"bahasa-indonesia-kelas3-bab1-4-45","printTitle":"Latihan Bahasa Indonesia Kelas III SD · Bab 1–4","shortLimit":60,"imageZoom":true};
+const chapters = [{"number":1,"short":"Makhluk Hidup di Bumi","name":"Bab 1 · Makhluk Hidup di Bumi"},{"number":2,"short":"Merawat Hewan dan Tumbuhan","name":"Bab 2 · Merawat Hewan dan Tumbuhan"},{"number":3,"short":"Ragam Benda dan Ciri-cirinya","name":"Bab 3 · Ragam Benda dan Ciri-cirinya"},{"number":4,"short":"Kewajiban dan Hak","name":"Bab 4 · Kewajiban dan Hak Setiap Individu"}];
+const questions = [{"number":1,"chapter":1,"level":"C2","prompt":"Apa ide pokok bacaan ini?","options":["Tanaman kacang hijau di dua pot tumbuh dengan kecepatan berbeda.","Kedua pot disiram dengan jumlah air yang sama.","Batang di pot B condong ke arah jendela."],"key":0,"explanation":"Kalimat pertama menyatakan perbedaan pertumbuhan pada kedua pot. Kalimat lain merinci pengamatan.","caseTitle":"Bacaan","case":"Tanaman kacang hijau di dua pot tumbuh dengan kecepatan berbeda. Pot A diletakkan di dekat jendela. Pot B diletakkan di sudut yang lebih gelap. Kedua pot mendapat jumlah air yang sama. Setelah seminggu, tanaman di pot A bertambah tinggi 8 cm. Tanaman di pot B bertambah tinggi 3 cm dan batangnya condong ke arah jendela.","source":"Acuan materi unggahan · Bab 1"},{"number":2,"chapter":1,"level":"C2","prompt":"Di mana pot B diletakkan?","options":["Di sudut yang lebih gelap.","Di dekat jendela.","Di luar ruangan."],"key":0,"explanation":"Bacaan menyebutkan bahwa pot B ada di sudut yang lebih gelap.","caseTitle":"Bacaan","case":"Tanaman kacang hijau di dua pot tumbuh dengan kecepatan berbeda. Pot A diletakkan di dekat jendela. Pot B diletakkan di sudut yang lebih gelap. Kedua pot mendapat jumlah air yang sama. Setelah seminggu, tanaman di pot A bertambah tinggi 8 cm. Tanaman di pot B bertambah tinggi 3 cm dan batangnya condong ke arah jendela.","source":"Acuan materi unggahan · Bab 1"},{"number":3,"chapter":1,"level":"C3","prompt":"Jika akan melaporkan pengamatan tersebut, pernyataan mana yang didukung oleh bacaan?","options":["Setiap tanaman di pot B mengering.","Kedua pot diletakkan di tempat yang sama.","Jumlah air yang diberikan kepada kedua pot sama."],"key":2,"explanation":"Kalimat keempat menyatakan bahwa kedua pot diberi air dengan jumlah yang sama.","caseTitle":"Bacaan","case":"Tanaman kacang hijau di dua pot tumbuh dengan kecepatan berbeda. Pot A diletakkan di dekat jendela. Pot B diletakkan di sudut yang lebih gelap. Kedua pot mendapat jumlah air yang sama. Setelah seminggu, tanaman di pot A bertambah tinggi 8 cm. Tanaman di pot B bertambah tinggi 3 cm dan batangnya condong ke arah jendela.","source":"Acuan materi unggahan · Bab 1"},{"number":4,"chapter":1,"level":"C2","prompt":"Apa arti kata metamorfosis dalam bacaan?","options":["Perpindahan hewan ke tempat yang lebih aman.","Perubahan bentuk hewan selama pertumbuhannya.","Cara hewan mencari makanan."],"key":1,"explanation":"Bacaan menjelaskan perubahan bentuk dari telur, ulat, dan kepompong hingga menjadi kupu-kupu dewasa.","caseTitle":"Bacaan","case":"Telur menetas menjadi ulat. Setelah beberapa waktu, ulat berubah menjadi kepompong. Dari kepompong keluar kupu-kupu dewasa. Rangkaian perubahan bentuk ini disebut metamorfosis.","source":"Acuan materi unggahan · Bab 1"},{"number":5,"chapter":1,"level":"C3","prompt":"Kalimat mana yang menggunakan tanda hubung dengan tepat?","options":["Kucing itu ber-jalan pelan.","Daun-daun baru mulai muncul.","Pohon mangga diseng-gol Raka."],"key":1,"explanation":"Tanda hubung menghubungkan unsur kata ulang pada daun-daun.","source":"Acuan materi unggahan · Bab 1"},{"number":6,"chapter":1,"level":"C3","prompt":"Penulisan urutan bilangan yang tepat ada pada kalimat ….","options":["Kelas kami mendapat juara ke-2.","Kelas kami mendapat juara ke 2.","Kelas kami mendapat juara ke2."],"key":0,"explanation":"Awalan ke- yang diikuti angka ditulis dengan tanda hubung, seperti ke-2.","source":"Acuan materi unggahan · Bab 1"},{"number":7,"chapter":1,"level":"C2","prompt":"Kalimat mana yang cocok dimasukkan ke teks eksposisi tentang pertumbuhan tumbuhan?","options":["Biji ajaib itu melompat sambil bernyanyi.","Pohon itu berbisik meminta awan turun.","Akar membantu tumbuhan menyerap air dari tanah."],"key":2,"explanation":"Eksposisi menyampaikan informasi berdasarkan fakta. Kalimat tentang fungsi akar memberikan informasi faktual.","source":"Acuan materi unggahan · Bab 1"},{"number":8,"chapter":1,"level":"C3","prompt":"Nisa sudah menentukan tema dan tujuan teks eksposisinya. Apa langkah yang tepat sebelum menyusun kerangka tulisan?","options":["Memilih ukuran huruf untuk judul.","Menyalin simpulan dari bacaan yang berbeda topik.","Mengumpulkan fakta yang sesuai dengan tema."],"key":2,"explanation":"Fakta yang sesuai dengan tema membantu Nisa menentukan isi kerangka.","source":"Acuan materi unggahan · Bab 1"},{"number":9,"chapter":1,"level":"C3","prompt":"Kalimat laporan mana yang sesuai dengan data pada gambar?","options":["Tinggi tanaman pada hari ke-1 adalah 7 cm.","Tinggi tanaman pada hari ke-4 adalah 7 cm.","Tinggi tanaman pada hari ke-7 adalah 4 cm."],"key":1,"explanation":"Grafik menunjukkan tinggi 4 cm pada hari ke-1, 7 cm pada hari ke-4, dan 10 cm pada hari ke-7.","figure":"height","source":"Acuan materi unggahan · Bab 1"},{"number":10,"chapter":1,"level":"C4","prompt":"Judul mana yang paling tepat untuk teks eksposisi berdasarkan seluruh data dalam gambar?","options":["Cara Menanam Bibit di Tanah","Perubahan Tinggi Tanaman Selama Pengamatan","Jenis-Jenis Daun pada Tanaman"],"key":1,"explanation":"Grafik memuat perubahan tinggi dari beberapa hari pengamatan, sehingga judul yang menyebut perubahan tinggi mencakup seluruh data.","figure":"height","source":"Acuan materi unggahan · Bab 1"},{"number":11,"chapter":2,"level":"C2","prompt":"Siapa yang menjadi narasumber dalam wawancara?","options":["Bu Sari.","Dina.","Penjual tomat."],"key":0,"explanation":"Bu Sari menjawab pertanyaan dan memberi informasi tentang perawatan tanaman tomat.","caseTitle":"Cuplikan wawancara","case":"Dina: Kapan Ibu menyiram tanaman tomat?\nBu Sari: Saya menyiramnya setiap pagi.\nDina: Mengapa Ibu memasang penyangga di dekat batang?\nBu Sari: Supaya batang tomat tetap tegak ketika buahnya bertambah banyak.","source":"Acuan materi unggahan · Bab 2"},{"number":12,"chapter":2,"level":"C2","prompt":"Apa tujuan Bu Sari memasang penyangga?","options":["Supaya batang tomat tetap tegak.","Supaya air cepat meresap ke tanah.","Supaya daun tomat lebih cepat tumbuh."],"key":0,"explanation":"Bu Sari mengatakan secara langsung bahwa penyangga membuat batang tetap tegak.","caseTitle":"Cuplikan wawancara","case":"Dina: Kapan Ibu menyiram tanaman tomat?\nBu Sari: Saya menyiramnya setiap pagi.\nDina: Mengapa Ibu memasang penyangga di dekat batang?\nBu Sari: Supaya batang tomat tetap tegak ketika buahnya bertambah banyak.","source":"Acuan materi unggahan · Bab 2"},{"number":13,"chapter":2,"level":"C3","prompt":"Pertanyaan mana yang tepat jika Dina ingin mengetahui tempat Bu Sari menanam tomat?","options":["Kapan Ibu menanam tomat?","Di mana Ibu menanam tomat?","Mengapa Ibu menanam tomat?"],"key":1,"explanation":"Kata tanya di mana digunakan untuk menanyakan tempat.","caseTitle":"Cuplikan wawancara","case":"Dina: Kapan Ibu menyiram tanaman tomat?\nBu Sari: Saya menyiramnya setiap pagi.\nDina: Mengapa Ibu memasang penyangga di dekat batang?\nBu Sari: Supaya batang tomat tetap tegak ketika buahnya bertambah banyak.","source":"Acuan materi unggahan · Bab 2"},{"number":14,"chapter":2,"level":"C3","prompt":"Kalimat mana yang menggunakan huruf kapital dengan tepat?","options":["Pada hari senin, Rina menyiram tanaman.","Pada hari Senin, rina menyiram tanaman.","Pada hari Senin, Rina menyiram tanaman."],"key":2,"explanation":"Nama hari Senin dan nama orang Rina diawali huruf kapital.","source":"Acuan materi unggahan · Bab 2"},{"number":15,"chapter":2,"level":"C3","prompt":"Perbaikan paling efektif untuk kalimat “Para siswa-siswa merawat tanaman bersama-sama.” adalah ….","options":["Para siswa-siswa merawat tanaman.","Para siswa merawat tanaman bersama.","Siswa para merawat tanaman bersama."],"key":1,"explanation":"Kata para sudah menandai jumlah jamak. Urutan subjek dan predikat juga tetap jelas.","source":"Acuan materi unggahan · Bab 2"},{"number":16,"chapter":2,"level":"C3","prompt":"Pilih kalimat yang menggunakan kata baku.","options":["Kami antri untuk membeli bibit cabe.","Kami antri untuk membeli bibit cabai.","Kami antre untuk membeli bibit cabai."],"key":2,"explanation":"Bentuk baku yang digunakan dalam kalimat ini adalah antre dan cabai.","source":"Acuan materi unggahan · Bab 2"},{"number":17,"chapter":2,"level":"C3","prompt":"Catatan “Rabu, pukul 08.00, di kebun sekolah” sebaiknya dimasukkan ke bagian mana dalam laporan wawancara?","options":["Topik wawancara.","Simpulan wawancara.","Waktu dan tempat wawancara."],"key":2,"explanation":"Hari dan pukul menunjukkan waktu, sedangkan kebun sekolah menunjukkan tempat.","source":"Acuan materi unggahan · Bab 2"},{"number":18,"chapter":2,"level":"C4","prompt":"Jika narasumbernya adalah pemilik hewan pada foto dan topiknya perawatan hewan itu, pertanyaan mana yang paling sesuai?","options":["Bagaimana Bapak merawat kambing agar tetap sehat?","Kapan Ibu memanen padi di sawah?","Di mana Bapak menanam tomat?"],"key":0,"explanation":"Topik wawancaranya perawatan kambing, sehingga pertanyaan perlu meminta informasi tentang cara merawat kambing.","figure":"goats","source":"Acuan materi unggahan · Bab 2"},{"number":19,"chapter":2,"level":"C2","prompt":"Apa tema puisi tersebut?","options":["Bermain pada pagi hari.","Merawat tanaman bunga.","Menjual bunga di pasar."],"key":1,"explanation":"Penyair menceritakan kebiasaan menyiram bunga dan melihat tanaman tumbuh segar.","caseTitle":"Puisi · Tanaman di Teras","case":"Kusiram bunga setiap pagi\nEsok kusiram lagi\nKelopaknya tumbuh mekar\nDaunnya bersih dan segar","source":"Acuan materi unggahan · Bab 2"},{"number":20,"chapter":2,"level":"C3","prompt":"Perhatikan bunyi akhir kata pagi, lagi, mekar, dan segar. Bagaimana pola rima pada puisi itu?","options":["a-b-a-b","a-a-b-b","a-a-a-a"],"key":1,"explanation":"Bunyi akhir pagi berpasangan dengan lagi, sedangkan mekar berpasangan dengan segar.","caseTitle":"Puisi · Tanaman di Teras","case":"Kusiram bunga setiap pagi\nEsok kusiram lagi\nKelopaknya tumbuh mekar\nDaunnya bersih dan segar","source":"Acuan materi unggahan · Bab 2"},{"number":21,"chapter":3,"level":"C2","prompt":"Apa ide pokok bacaan tersebut?","options":["Gelas semula berada di atas meja.","Gelas harus diisi air hingga penuh.","Bagian luar gelas berisi air es menjadi basah."],"key":2,"explanation":"Kalimat pertama menyampaikan hal utama. Kalimat-kalimat berikutnya menjelaskan asal titik air.","caseTitle":"Bacaan","case":"Bagian luar gelas berisi air es menjadi basah. Awalnya, permukaan gelas itu kering. Beberapa saat kemudian, muncul titik-titik air di bagian luarnya. Titik air berasal dari uap air di sekitar gelas yang berubah menjadi cair.","source":"Acuan materi unggahan · Bab 3"},{"number":22,"chapter":3,"level":"C3","prompt":"Kalimat mana yang menjadi ide pendukung karena menjelaskan asal titik air pada gelas?","options":["Air es sengaja dituang sampai meluap.","Air bocor dari bagian bawah gelas.","Uap air di sekitar gelas berubah menjadi cair."],"key":2,"explanation":"Bacaan menjelaskan bahwa uap air dari sekitar gelas berubah menjadi cair pada permukaan gelas.","caseTitle":"Bacaan","case":"Bagian luar gelas berisi air es menjadi basah. Awalnya, permukaan gelas itu kering. Beberapa saat kemudian, muncul titik-titik air di bagian luarnya. Titik air berasal dari uap air di sekitar gelas yang berubah menjadi cair.","source":"Acuan materi unggahan · Bab 3"},{"number":23,"chapter":3,"level":"C2","prompt":"Apa arti kata cair dalam bacaan tersebut?","options":["Wujud benda seperti air.","Wujud benda yang bentuknya tetap seperti batu.","Wujud benda seperti uap yang menyebar di udara."],"key":0,"explanation":"Air merupakan contoh benda berwujud cair.","caseTitle":"Bacaan","case":"Bagian luar gelas berisi air es menjadi basah. Awalnya, permukaan gelas itu kering. Beberapa saat kemudian, muncul titik-titik air di bagian luarnya. Titik air berasal dari uap air di sekitar gelas yang berubah menjadi cair.","source":"Acuan materi unggahan · Bab 3"},{"number":24,"chapter":3,"level":"C3","prompt":"Apa predikat pada kalimat “Mira menyimpan botol di kulkas”?","options":["Mira","menyimpan","botol"],"key":1,"explanation":"Predikat menyimpan menunjukkan tindakan yang dilakukan oleh Mira.","source":"Acuan materi unggahan · Bab 3"},{"number":25,"chapter":3,"level":"C3","prompt":"Apa objek pada kalimat “Doni menuangkan sirup ke gelas”?","options":["Doni","sirup","ke gelas"],"key":1,"explanation":"Doni melakukan tindakan menuangkan. Benda yang dituangkan, yaitu sirup, menjadi objek.","source":"Acuan materi unggahan · Bab 3"},{"number":26,"chapter":3,"level":"C3","prompt":"Kalimat mana yang memiliki pola S–P–O–K?","options":["Ibu meletakkan piring di meja.","Piring itu bersih.","Ibu berjalan ke dapur."],"key":0,"explanation":"Pada pilihan yang benar, Ibu adalah subjek, meletakkan predikat, piring objek, dan di meja keterangan tempat.","source":"Acuan materi unggahan · Bab 3"},{"number":27,"chapter":3,"level":"C3","prompt":"Kalimat informasi mana yang sesuai dengan foto A dan B?","options":["Es di dalam gelas berkurang dan mulai berubah menjadi air.","Es dipindahkan ke gelas lain.","Jumlah potongan es di gelas bertambah."],"key":0,"explanation":"Foto B memperlihatkan lebih sedikit es dan lebih banyak air dalam gelas yang sama.","figure":"ice","source":"Acuan materi unggahan · Bab 3"},{"number":28,"chapter":3,"level":"C4","prompt":"“Mula-mula gelas berisi es batu, … es itu mencair.” Kata hubung mana yang paling tepat untuk mengisi bagian kosong?","options":["atau","lalu","meskipun"],"key":1,"explanation":"Kata lalu menghubungkan peristiwa yang terjadi berurutan.","figure":"ice","source":"Acuan materi unggahan · Bab 3"},{"number":29,"chapter":3,"level":"C2","prompt":"Kata yang bermakna sama dengan mencair dalam kalimat “Cokelat mulai mencair saat dipanaskan” adalah ….","options":["membeku","mengering","meleleh"],"key":2,"explanation":"Dalam kalimat itu, meleleh sama-sama berarti menjadi cair.","source":"Acuan materi unggahan · Bab 3"},{"number":30,"chapter":3,"level":"C3","prompt":"Pilih perbaikan kalimat yang paling jelas untuk menuliskan hasil pengamatan “Air itu bentuknya mengikuti wadah tempat air dituangkan ke dalamnya.”","options":["Bentuk air mengikuti wadahnya.","Wadah itu mengikuti bentuk airnya.","Air itu ada pada suatu wadah yang berisi air."],"key":0,"explanation":"Kalimat yang tepat menyampaikan satu informasi secara ringkas dan jelas.","source":"Acuan materi unggahan · Bab 3"},{"number":31,"chapter":4,"level":"C2","prompt":"Siapa tokoh yang meninggalkan sapu di jalan setapak?","options":["Mimi si Kelinci.","Sita si Rusa.","Piko si Tupai."],"key":2,"explanation":"Piko meninggalkan sapu saat hendak bermain.","caseTitle":"Dongeng · Sapu di Sudut Kebun","case":"Pada Minggu pagi, Mimi si Kelinci dan Piko si Tupai bertugas membersihkan kebun bersama. Piko meninggalkan sapu di jalan setapak ketika hendak bermain. Sita si Rusa hampir tersandung. Setelah mendengar teguran Mimi, Piko meminta maaf. Ia lalu menyelesaikan tugasnya dan menaruh sapu di tempat semula.","source":"Acuan materi unggahan · Bab 4"},{"number":32,"chapter":4,"level":"C2","prompt":"Kapan peristiwa dalam dongeng itu berlangsung?","options":["Minggu pagi.","Minggu malam.","Senin pagi."],"key":0,"explanation":"Kalimat pertama menyebutkan Minggu pagi.","caseTitle":"Dongeng · Sapu di Sudut Kebun","case":"Pada Minggu pagi, Mimi si Kelinci dan Piko si Tupai bertugas membersihkan kebun bersama. Piko meninggalkan sapu di jalan setapak ketika hendak bermain. Sita si Rusa hampir tersandung. Setelah mendengar teguran Mimi, Piko meminta maaf. Ia lalu menyelesaikan tugasnya dan menaruh sapu di tempat semula.","source":"Acuan materi unggahan · Bab 4"},{"number":33,"chapter":4,"level":"C3","prompt":"Apa masalah yang muncul setelah Piko meninggalkan sapu?","options":["Mimi lupa membawa sapu ke kebun.","Sita kehilangan sapunya di kebun.","Sita hampir tersandung sapu."],"key":2,"explanation":"Sapu yang berada di jalan setapak menghalangi jalan sehingga Sita hampir tersandung.","caseTitle":"Dongeng · Sapu di Sudut Kebun","case":"Pada Minggu pagi, Mimi si Kelinci dan Piko si Tupai bertugas membersihkan kebun bersama. Piko meninggalkan sapu di jalan setapak ketika hendak bermain. Sita si Rusa hampir tersandung. Setelah mendengar teguran Mimi, Piko meminta maaf. Ia lalu menyelesaikan tugasnya dan menaruh sapu di tempat semula.","source":"Acuan materi unggahan · Bab 4"},{"number":34,"chapter":4,"level":"C4","prompt":"Pesan apa yang dapat dipetik dari tindakan Piko setelah ditegur?","options":["Tinggalkan alat agar orang lain merapikannya.","Bermainlah dulu jika merasa bosan mengerjakan tugas.","Akui kesalahan dan selesaikan tugas yang menjadi tanggung jawabmu."],"key":2,"explanation":"Piko meminta maaf, menyelesaikan tugas, dan mengembalikan sapu. Tindakannya menunjukkan tanggung jawab.","caseTitle":"Dongeng · Sapu di Sudut Kebun","case":"Pada Minggu pagi, Mimi si Kelinci dan Piko si Tupai bertugas membersihkan kebun bersama. Piko meninggalkan sapu di jalan setapak ketika hendak bermain. Sita si Rusa hampir tersandung. Setelah mendengar teguran Mimi, Piko meminta maaf. Ia lalu menyelesaikan tugasnya dan menaruh sapu di tempat semula.","source":"Acuan materi unggahan · Bab 4"},{"number":35,"chapter":4,"level":"C2","prompt":"“Sepulang dari berkunjung, Nenek membawa buah tangan untuk kami.” Apa arti ungkapan buah tangan?","options":["buah dari kebun","oleh-oleh","hasil kerja kelompok"],"key":1,"explanation":"Buah tangan dalam kalimat itu berarti oleh-oleh yang dibawa dari suatu kunjungan.","source":"Acuan materi unggahan · Bab 4"},{"number":36,"chapter":4,"level":"C3","prompt":"“Nadia ringan tangan. Ia sering membantu teman merapikan kelas.” Apa arti ringan tangan dalam teks itu?","options":["suka membantu","mudah merasa lelah","bisa membawa banyak barang"],"key":0,"explanation":"Kalimat kedua menunjukkan bahwa Nadia suka menolong. Konteks itulah yang menentukan arti ungkapan ringan tangan di sini.","source":"Acuan materi unggahan · Bab 4"},{"number":37,"chapter":4,"level":"C3","prompt":"Kalimat mana yang menyampaikan tanggapan beserta alasan dengan sopan?","options":["Menurut saya, sapu perlu disimpan karena bisa membuat orang tersandung.","Ambil sapu itu sekarang, cepat!","Letakkan sapu itu di dekat pintu."],"key":0,"explanation":"Pilihan yang tepat memuat pendapat dan alasan. Bahasa yang digunakan tetap santun.","caseTitle":"Dongeng · Sapu di Sudut Kebun","case":"Pada Minggu pagi, Mimi si Kelinci dan Piko si Tupai bertugas membersihkan kebun bersama. Piko meninggalkan sapu di jalan setapak ketika hendak bermain. Sita si Rusa hampir tersandung. Setelah mendengar teguran Mimi, Piko meminta maaf. Ia lalu menyelesaikan tugasnya dan menaruh sapu di tempat semula.","source":"Acuan materi unggahan · Bab 4"},{"number":38,"chapter":4,"level":"C4","prompt":"Setelah kegiatan pada foto, beberapa alat berkebun masih tergeletak di jalan. Saran mana yang paling tepat?","options":["Sebaiknya kita membiarkan alat di jalan sampai besok.","Sebaiknya kita menyimpan alat di tempatnya agar jalan aman dilewati.","Sebaiknya kita menaruh semua alat di atas tanaman."],"key":1,"explanation":"Saran yang tepat menyelesaikan masalah alat yang menghalangi jalan dan menyebutkan manfaatnya.","figure":"planting","source":"Acuan materi unggahan · Bab 4"},{"number":39,"chapter":4,"level":"C3","prompt":"Manakah yang merupakan saran dalam situasi kelas kotor setelah kegiatan?","options":["Sebaiknya kita membersihkan kelas bersama sebelum pulang.","Menurutku kelas ini masih kotor.","Lantai kelas tampak berdebu."],"key":0,"explanation":"Saran mengusulkan tindakan yang dapat dilakukan, yaitu membersihkan kelas bersama.","source":"Acuan materi unggahan · Bab 4"},{"number":40,"chapter":4,"level":"C2","prompt":"Pernyataan mana yang benar saat menulis kalimat dengan huruf tegak bersambung?","options":["Hilangkan semua jarak sehingga seluruh kalimat menyatu.","Tulis satu huruf pada setiap baris.","Rangkaikan huruf dalam satu kata dan beri jarak antarkata."],"key":2,"explanation":"Dalam tulisan tegak bersambung, huruf dalam satu kata dirangkai. Jarak antarkata tetap diperlukan agar mudah dibaca.","source":"Acuan materi unggahan · Bab 4"},{"number":41,"chapter":1,"level":"C2","prompt":"Apa sebutan untuk gagasan utama yang dibahas dalam sebuah paragraf?","key":["ide pokok","gagasan pokok","gagasan utama","pikiran pokok","pikiran utama","pokok pikiran","ide utama"],"explanation":"Ide pokok adalah gagasan utama dalam suatu paragraf.","source":"Acuan materi unggahan · Bab 1"},{"number":42,"chapter":2,"level":"C2","prompt":"Apa sebutan untuk orang yang memberikan informasi dengan menjawab pertanyaan dalam wawancara?","key":["narasumber","nara sumber"],"explanation":"Narasumber memberikan informasi yang dibutuhkan pewawancara.","source":"Acuan materi unggahan · Bab 2"},{"number":43,"chapter":3,"level":"C2","prompt":"Lengkapi kalimat ini dengan satu kata. Es batu berubah menjadi air karena es itu ….","key":["mencair","meleleh"],"explanation":"Mencair dan meleleh sama-sama dapat berarti berubah dari padat menjadi cair.","source":"Acuan materi unggahan · Bab 3"},{"number":44,"chapter":3,"level":"C3","prompt":"Pada kalimat “Lani mengeringkan gelas di dapur”, apa jenis keterangan pada bagian di dapur?","key":["keterangan tempat","tempat","keterangan lokasi","lokasi"],"explanation":"Bagian di dapur menunjukkan tempat kegiatan mengeringkan gelas.","source":"Acuan materi unggahan · Bab 3"},{"number":45,"chapter":4,"level":"C3","prompt":"“Arif tetap rendah hati walaupun sering menjadi juara.” Apa arti ungkapan rendah hati dalam kalimat itu?","key":["tidak sombong","rendah hati artinya tidak sombong","tidak angkuh","tidak tinggi hati","tidak membanggakan diri","tetap tidak sombong","tidak menyombongkan diri"],"explanation":"Rendah hati berarti tidak sombong atau tidak menyombongkan diri.","source":"Acuan materi unggahan · Bab 4"}];
+const figures = {"height":{"src":"assets/ipas/height.webp","width":960,"height":399,"alt":"Foto ilustrasi bibit di tanah dan grafik contoh tinggi tanaman. Hari 1: 4 cm, hari 4: 7 cm, hari 7: 10 cm. Skala tinggi dalam sentimeter."},"goats":{"src":"assets/ipas/goats.webp","width":800,"height":420,"alt":"Foto seekor kambing dengan kepala mengarah ke rumpun rumput hijau."},"planting":{"src":"assets/ipas/planting.webp","width":800,"height":440,"alt":"Foto dekat dua tangan yang menekan tanah di sekitar bibit pohon yang baru ditanam."},"ice":{"src":"assets/bahasa-indonesia/es-mencair.webp","width":740,"height":455,"alt":"Dua foto gelas yang sama. Foto A menunjukkan gelas berisi potongan es; foto B menunjukkan potongan es telah berubah menjadi air."}};
+quizConfig.isShortAnswerCorrect = isIpasAnswerCorrect;
+</script>
+<script src="matematika.js?v=bindo-1"></script>
+</body>
+</html>
