@@ -1,6 +1,8 @@
 const RESULT_SHEET = 'Hasil';
 const SHEET_ID_PROPERTY = 'QUTBI_SPREADSHEET_ID';
 const BANKS = {
+  ipas: { subject: "IPAS", key: "CCBACBABCBAACCABAABCBCAACCBAACABBCBABBAC", shortLimit: 60,
+    shortKeys: [["hidung", "indra penciuman adalah hidung"], ["kulit", "indra peraba", "indera peraba", "peraba"], ["insang"], ["pertumbuhan", "tumbuh", "bertumbuh", "mengalami pertumbuhan"], ["berkembang biak", "perkembangbiakan", "reproduksi", "perkembang biakan", "berkembangbiak"], ["berudu", "kecebong", "berudu atau kecebong", "kecebong atau berudu"], ["pupa", "kepompong", "pupa atau kepompong", "kepompong atau pupa", "pupa kepompong", "kepompong pupa", "tahap pupa", "tahap kepompong"], ["in situ", "insitu", "pelestarian in situ", "pelestarian insitu", "konservasi in situ", "konservasi insitu"], ["reboisasi", "penghutanan kembali", "penghijauan kembali", "penanaman kembali", "penghijauan"], ["lateks", "latex", "getah karet", "getah pohon karet"]] },
   "matematika-paket-2": { subject: "Matematika · Paket 2", key: "BACCABCABACBACABABCACBABCACBCB",
     shortKeys: ["7.064", "90", "Rp6.500", "2.533", "39", "30", "12", "8/14", "12", "9/15"] },
   matematika: { subject: 'Matematika', key: 'ACBABCBCABCAABCBACBACABCABACCB' },
@@ -36,12 +38,12 @@ function setupQutbi() {
 }
 
 function doGet() {
-  return json_({ service: 'qutbi-results', version: 2 });
+  return json_({ service: 'qutbi-results', version: 3 });
 }
 
 function doPost(event) {
   const body = event && event.postData && event.postData.contents;
-  if (typeof body !== 'string' || !body || body.length > 1300) return json_({ ok: false, error: 'invalid' });
+  if (typeof body !== 'string' || !body || body.length > 5000) return json_({ ok: false, error: 'invalid' });
 
   let data;
   try {
@@ -114,16 +116,20 @@ function gradeAnswers_(bank, submitted) {
   if (!Array.isArray(submitted) || submitted.length !== key.length) return null;
   const pgAnswers = submitted.slice(0, pgKeys.length);
   const shortAnswers = submitted.slice(pgKeys.length);
+  const shortLimit = bank.shortLimit || 24;
   if (!pgAnswers.every(answer => typeof answer === 'string' && /^[ABC]$/.test(answer))
-      || !shortAnswers.every(answer => typeof answer === 'string' && answer.trim() && answer.length <= 24
+      || !shortAnswers.every(answer => typeof answer === 'string' && answer.trim() && answer.length <= shortLimit
         && !/[\u0000-\u001f\u007f]/.test(answer))) return null;
   const pgCorrect = pgAnswers.filter((answer, i) => answer === pgKeys[i]).length;
-  const shortCorrect = shortAnswers.filter((answer, i) => isMathAnswerCorrect(answer, bank.shortKeys[i])).length;
+  const shortCorrect = shortAnswers.filter((answer, i) => {
+    const keys = bank.shortKeys[i];
+    return Array.isArray(keys) ? isIpasAnswerCorrect(answer, keys) : isMathAnswerCorrect(answer, keys);
+  }).length;
   return {
     total: key.length,
     correct: pgCorrect + shortCorrect,
     answers: JSON.stringify(submitted),
-    key: JSON.stringify(key)
+    key: JSON.stringify(key.map(item => Array.isArray(item) ? item[0] : item))
   };
 }
 function isMathAnswerCorrect(answer, key) {
@@ -139,4 +145,11 @@ function isMathAnswerCorrect(answer, key) {
   const number = rupiah ? text.replace(/^rp\.?\s*/i, "").replace(/,00$/, "") : text;
   if (!/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(number)) return false;
   return Number(number.replace(/\./g, "")) === Number(key.replace(/^Rp|\./g, ""));
+}
+
+function isIpasAnswerCorrect(answer, accepted) {
+  const normalize = value => String(value).normalize("NFKC").toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ").trim().replace(/\s+/g, " ");
+  const submitted = normalize(answer);
+  return submitted !== "" && accepted.some(key => normalize(key) === submitted);
 }

@@ -1,10 +1,13 @@
 "use strict";
 const alphabet = "ABC";
-const {bank, storageKey} = mathConfig;
-const mixed = questions.some(question => !question.options);
-const correctAnswer = (question, answer) => question.options ? answer === question.key : isMathAnswerCorrect(answer, question.key);
+const config = typeof quizConfig === "undefined" ? mathConfig : quizConfig;
+const {bank, storageKey, printTitle, shortLimit = 24, isShortAnswerCorrect = isMathAnswerCorrect} = config;
+const firstShort = questions.find(question => !question.options);
+const mixed = Boolean(firstShort);
+const correctAnswer = (question, answer) => question.options ? answer === question.key : isShortAnswerCorrect(answer, question.key);
 const formatAnswer = (question, answer) => question.options ? `${alphabet[answer]}. ${html(question.options[answer])}` : html(answer);
-const cleanShort = value => typeof value === "string" ? value.trim().slice(0, 24) || null : null;
+const displayKey = question => Array.isArray(question.key) ? question.key[0] : question.key;
+const cleanShort = value => typeof value === "string" ? value.trim().slice(0, shortLimit) || null : null;
 const byId = id => document.getElementById(id);
 const html = value => String(value).replace(/[&<>"']/g, char =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
@@ -71,11 +74,11 @@ function renderQuestion(focus = false) {
     ? `<div class="options">${options.join("")}</div>`
     : `<label class="short-answer" for="short-answer">Jawabanmu</label>
        <input class="short-input" id="short-answer" name="short-answer" type="text"
-         maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"
+         maxlength="${shortLimit}" autocomplete="off" autocapitalize="off" spellcheck="false"
          value="${html(answer ?? "")}" ${state.graded ? "readonly" : ""}>`;
   const type = mixed ? (options ? "Pilihan ganda · " : "Isian singkat · ") : "";
   const feedback = state.graded
-    ? `<p class="answer-note"><strong>${correctAnswer(question, answer) ? "Jawaban benar" : `Kunci ${formatAnswer(question, question.key)}`}</strong>${html(question.explanation)}</p>`
+    ? `<p class="answer-note"><strong>${correctAnswer(question, answer) ? "Jawaban benar" : `Kunci ${formatAnswer(question, displayKey(question))}`}</strong>${html(question.explanation)}</p>`
     : "";
   byId("question").innerHTML = `
     <div class="section-intro"><h2 id="question-title" tabindex="-1">${html(chapter.name)}</h2><span>${type}Soal ${question.number} dari ${questions.length}</span></div>
@@ -167,7 +170,7 @@ function renderReview(filter) {
       <div class="review-body">
         ${stimulusFor(question)}<p><strong>${html(question.prompt)}</strong></p>
         <p><strong>Jawabanmu</strong> ${formatAnswer(question, answer)}</p>
-        <p><strong>Jawaban benar</strong> ${formatAnswer(question, question.key)}</p>
+        <p><strong>Jawaban benar</strong> ${formatAnswer(question, displayKey(question))}</p>
         <p><strong>Pembahasan</strong> ${html(question.explanation)}</p>
       </div>
     </details>`).join("") || `<p class="empty-review">${filter === "wrong" ? "Semua jawaban benar." : "Belum ada jawaban benar pada percobaan ini."}</p>`;
@@ -193,7 +196,7 @@ function goTo(index) {
 }
 
 byId("chapters").innerHTML = chapters.map(chapter => `<button class="chapter" type="button" data-chapter="${chapter.number}"><small>Bab ${chapter.number}</small>${html(chapter.short)}</button>`).join("");
-if (mixed) byId("chapters").insertAdjacentHTML("beforeend", '<button class="chapter" type="button" data-chapter="0"><small>Soal 31–40</small>Isian singkat</button>');
+if (mixed) byId("chapters").insertAdjacentHTML("beforeend", `<button class="chapter" type="button" data-chapter="0"><small>Soal ${firstShort.number}–${questions.length}</small>Isian singkat</button>`);
 byId("numbers").innerHTML = questions.map((question, index) => `<button type="button" class="jump" data-question="${index}">${question.number}</button>`).join("");
 byId("illustrated-count").textContent = questions.filter(question => question.figure).length;
 byId("student-name").value = state.name;
@@ -310,7 +313,7 @@ const blueprintRows = chapters.map(chapter => {
 const lotsTotal = questions.filter(question => group(question) === "LOTS").length;
 byId("blueprint").innerHTML = `<table><thead><tr><th scope="col">Materi</th><th scope="col">${mixed ? "Pilihan ganda" : "Nomor"}</th>${mixed ? '<th scope="col">Isian singkat</th>' : ""}<th scope="col">LOTS</th><th scope="col">HOTS</th></tr></thead><tbody>${blueprintRows.join("")}</tbody><tfoot><tr><th scope="row">Total</th><td colspan="${mixed ? 2 : 1}">${questions.length} soal</td><td>${lotsTotal}</td><td>${questions.length - lotsTotal}</td></tr></tfoot></table>`;
 byId("teacher-key").innerHTML = `<table><thead><tr><th scope="col">No.</th><th scope="col">Level</th><th scope="col">Kunci</th><th scope="col">Pembahasan</th></tr></thead><tbody>${questions.map(question => {
-  const answer = question.options ? alphabet[question.key] : question.key;
+  const answer = question.options ? alphabet[question.key] : displayKey(question);
   return `<tr><td>${question.number}</td><td>${group(question)} ${question.level}</td><td>${html(answer)}</td><td>${html(question.explanation)}${question.source ? `<br><small>${html(question.source)}</small>` : ""}</td></tr>`;
 }).join("")}</tbody></table>`;
 
@@ -324,7 +327,7 @@ function printQuestions(items) {
 }
 
 byId("print-sheet").innerHTML = `
-  <h1>${html(mathConfig.printTitle)}</h1>
+  <h1>${html(printTitle)}</h1>
   <p>Nama ........................................................... &nbsp; Kelas .................... &nbsp; Tanggal ....................</p>
   ${mixed ? "<h2>A. Pilihan ganda</h2>" : ""}
   <p>Pilih satu jawaban yang paling tepat untuk setiap soal.</p>
