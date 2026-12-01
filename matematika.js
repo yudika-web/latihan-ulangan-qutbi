@@ -48,7 +48,10 @@ function imageFor(question, printable = false) {
   const figure = figures[question.figure];
   const picture = `<img src="${figure.src}" alt="${html(figure.alt)}" width="${figure.width}" height="${figure.height}">`;
   if (printable) return picture;
-  return `<figure class="stimulus">${picture}</figure>`;
+  const fullSize = config.imageZoom
+    ? `<figcaption><a class="figure-link" href="${html(figure.src)}" target="_blank" rel="noopener">Buka gambar ukuran penuh</a></figcaption>`
+    : "";
+  return `<figure class="stimulus">${picture}${fullSize}</figure>`;
 }
 
 function stimulusFor(question, printable = false) {
