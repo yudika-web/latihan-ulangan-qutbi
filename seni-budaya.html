@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e34">
+<title>Latihan Seni Budaya Kelas III SD · Bab 1–4</title>
+<style>
+:root{color-scheme:light;--bg:#f2f1e9;--paper:#fffefa;--ink:#193d33;--muted:#4d6259;--line:#d7e2d8;--soft:#e9f1e7;--accent:#dbed98;--dark:#143e34;--red:#a43333;--red-bg:#fff0ee;--shadow:0 12px 34px #193d3310}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.48}
+a{color:inherit}
+:focus-visible{outline:3px solid #2b705a;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1176px;margin:0 auto;padding-inline:clamp(16px,4vw,42px)}
+.mast{background:var(--dark);color:#fff}
+.mast .shell{padding-top:20px;padding-bottom:32px}
+.topline,.hero,.actions,.panel-head,.progress-line,.card-bottom,.section-intro,.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{margin:0;font-weight:750;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.hero{align-items:end}
+.hero h1{font-size:clamp(2.02rem,5.4vw,3.55rem);letter-spacing:-.055em;line-height:1.06;margin:24px 0 8px}
+.hero p{margin:0;color:#e1eddf}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;padding:9px 15px;font-weight:700;font-size:.92rem}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn-primary{background:var(--dark);color:white;border-color:var(--dark)}
+.btn-primary:hover:not(:disabled){background:#22624e}
+.mast .btn{background:#214e43;border-color:#53796e;color:#fff}
+.mast .btn:hover{background:#316357}
+.mast :focus-visible{outline-color:var(--accent)}
+.subject-home{display:inline-flex;align-items:center;text-decoration:none}
+main.shell{padding-block:24px 42px}
+.identity{margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:4px 20px;align-items:center}
+.identity label{display:block;font-size:1.05rem;font-weight:740}
+.identity p{margin:3px 0 0;color:var(--muted);font-size:.89rem}
+.identity input{min-width:0;width:100%;min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.identity input[aria-invalid=true]{border-color:var(--red)}
+.identity .name-error{color:var(--red);font-weight:650;grid-column:2}
+.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0 0 18px}
+.chapter{min-width:0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:730}
+.chapter small{display:block;color:var(--muted);font-size:.74rem}
+.chapter[aria-current=true]{background:var(--soft);border-color:#467a62}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);box-shadow:var(--shadow)}
+.panel h2,.panel h3,.panel p{margin-top:0}
+.section-intro{margin:0 0 12px;align-items:baseline}
+.section-intro h2{font-size:clamp(1rem,2.1vw,1.15rem);margin:0}
+.section-intro span{color:var(--muted);font-size:.81rem;font-weight:680}
+.question fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.question legend{margin:0 0 16px;padding:0;font-weight:720;font-size:clamp(1.14rem,2.3vw,1.43rem);line-height:1.38;letter-spacing:-.012em}
+.stimulus{margin:0 0 16px}
+.stimulus img{display:block;width:100%;max-width:580px;max-height:370px;height:auto;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+.stimulus figcaption{margin-top:5px;font-size:.78rem;color:var(--muted)}
+.figure-link{display:inline-block;margin-top:5px;color:var(--dark);font-size:.85rem;font-weight:680;text-underline-offset:.15em}
+.image-instruction{margin:0 0 8px;color:var(--muted)}
+.situation{padding:12px 16px;border-left:4px solid #73925d;background:#f1f5ec;margin:0 0 14px;border-radius:4px;line-height:1.5}
+.situation strong{font-size:.85em}
+.situation p{margin:3px 0;white-space:pre-line}
+.options{display:grid;gap:8px}
+.option{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:53px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;cursor:pointer}
+.option:hover{border-color:#6c947b}
+.option:has(input:checked){background:var(--soft);border-color:#467a62}
+.option:has(input:focus-visible){outline:3px solid #2b705a;outline-offset:2px}
+.option input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.letter{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:750;background:#f0f3ee}
+.option:has(input:checked) .letter,.option.correct .letter{background:var(--dark);color:white;border-color:var(--dark)}
+.option.correct{background:#e8f4e8;border-color:#4c8769;cursor:default}
+.option.wrong:has(input:checked){background:var(--red-bg);border-color:#cd8181;cursor:default}
+.option.wrong:has(input:checked) .letter{background:var(--red);border-color:var(--red);color:white}
+.option:has(:disabled){cursor:default}
+.short-answer{display:block;margin-bottom:5px;font-weight:700}
+.short-input{width:min(100%,23rem);min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.short-input[readonly]{background:var(--soft)}
+.answer-note{background:var(--soft);border-radius:10px;padding:11px 13px;margin:14px 0 0!important}
+.answer-note strong{display:block;margin-bottom:3px}
+.card-bottom{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
+.side{position:sticky;top:12px;padding:16px}
+.side h2{font-size:1rem;margin:0}
+.progress-line{font-size:.87rem;margin-top:10px}
+progress{appearance:none;width:100%;height:9px;margin:8px 0 14px;border:0;background:var(--soft);border-radius:12px;display:block;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--soft);border-radius:12px}
+progress::-webkit-progress-value{background:#427d5c;border-radius:12px}
+progress::-moz-progress-bar{background:#427d5c;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.jump{height:35px;padding:0;background:#fff;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:.8rem}
+.jump:hover{border-color:#467a62}
+.jump.done{background:var(--soft);border-color:#88a992}
+.jump.wrong{background:var(--red-bg);border-color:#cb8b8b;color:#842525}
+.jump[aria-current=true]{outline:2px solid var(--dark);outline-offset:0}
+.side>.btn{width:100%}
+.status{margin:10px 0 0!important;color:var(--red);font-weight:650;font-size:.88rem}
+.result{margin:0 0 18px}
+.result h2{margin-bottom:4px}
+.result p{margin-bottom:8px;color:var(--muted)}
+.result-top{align-items:flex-start}
+#result-student-name{overflow-wrap:anywhere}
+.score{font-size:2.2rem;line-height:1;font-weight:820;letter-spacing:-.04em}
+.score span{font-size:1rem;letter-spacing:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:9px;padding:9px;font-size:.83rem}
+.stats strong{display:block;font-size:1.03rem}
+.review{margin:0 0 18px}
+.review h2{margin:0}
+.review-filters{margin:14px 0 10px;justify-content:flex-start;gap:7px}
+.review-filters .btn[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.review-list{display:grid;gap:6px}
+.review-item{margin:0;border:1px solid var(--line);border-radius:9px;background:#fff}
+.review-item summary{padding:10px 12px;cursor:pointer}
+.review-mark{display:inline-block;margin-inline:4px 6px;padding:1px 7px;border-radius:5px;background:#e8f4e8;color:#235c41;font-size:.8rem}
+.review-item.is-wrong .review-mark{background:var(--red-bg);color:#842525}
+.review-body{padding:2px 14px 10px}
+.review-body p{margin:4px 0 8px}
+.review-body .stimulus img{max-width:420px}
+.empty-review{margin:8px 0!important;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--paper);max-width:min(760px,calc(100% - 24px));width:100%;max-height:88vh;padding:clamp(14px,3vw,24px);box-shadow:0 15px 60px #0003}
+dialog::backdrop{background:#10332999}
+dialog h2{margin:0}
+dialog h3{margin:17px 0 6px}
+dialog p{margin:9px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.table-wrap{overflow:auto}
+details{margin-top:11px}
+summary{cursor:pointer;font-weight:700}
+#print-sheet{display:none}
+.photo-sources{padding-bottom:32px;color:var(--muted);font-size:.86rem}
+@media(max-width:835px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:470px){.identity{grid-template-columns:minmax(0,1fr);gap:8px}.identity .name-error{grid-column:1}.chapter{padding:7px 9px}.grid{grid-template-columns:repeat(7,minmax(0,1fr))}.jump{height:38px}.hero h1{margin-top:22px}.mast .shell{padding-bottom:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;color:#111;font-size:10.5pt}
+.mast,main.shell,dialog,noscript{display:none!important}
+#print-sheet{display:block}
+#print-sheet h1{font-size:18pt;margin:0 0 4pt}
+#print-sheet h2{font-size:13pt;margin:13pt 0 5pt;break-after:avoid}
+#print-sheet p{margin:0 0 4pt}
+.print-question{break-inside:avoid;margin-bottom:8pt}
+.print-question ol{margin:3pt 0 0;padding-left:23pt}
+.print-question img{width:65mm;max-width:100%;max-height:52mm;height:auto;object-fit:contain;display:block;margin:4pt 0}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="shell">
+    <div class="topline">
+      <p class="brand">Seni Budaya · Kelas III SD</p>
+      <div class="actions">
+        <a class="btn subject-home" href="./">Pilih mata pelajaran</a>
+        <button class="btn" id="print" type="button">Cetak soal</button>
+        <button class="btn" id="teacher-open" type="button">Kisi-kisi &amp; kunci</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Latihan Seni Budaya Bab 1–4</h1>
+        <p>30 pilihan ganda A–C · 5 isian singkat · <span id="illustrated-count"></span> soal bergambar</p>
+      </div>
+    </div>
+  </div>
+</header>
+<noscript><p class="shell">Aktifkan JavaScript di browser untuk membuka latihan ini.</p></noscript>
+<main class="shell">
+  <section class="panel identity" aria-labelledby="student-label">
+    <div>
+      <label for="student-name" id="student-label">Nama siswa</label>
+      <p id="name-hint">Isi nama dan jawab semua soal. Setelah diperiksa, skor dan jawaban dapat dikirim ke rekap guru.</p>
+    </div>
+    <input type="text" id="student-name" name="student-name" maxlength="100" autocomplete="name" placeholder="Masukkan nama lengkap" aria-describedby="name-hint name-error" required>
+    <p class="name-error" id="name-error" role="status" hidden></p>
+  </section>
+  <nav class="chapters" id="chapters" aria-label="Pilih bab"></nav>
+  <section class="panel result" id="result" aria-labelledby="result-title" hidden></section>
+  <section class="panel review" id="review" aria-labelledby="review-title" hidden>
+    <div class="panel-head">
+      <h2 id="review-title" tabindex="-1">Tinjauan jawaban</h2>
+      <button type="button" class="btn" id="review-close">Tutup tinjauan</button>
+    </div>
+    <div class="actions review-filters" id="review-filters" role="group" aria-label="Filter jawaban">
+      <button type="button" class="btn" data-review-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="btn" data-review-filter="correct" aria-pressed="false">Benar</button>
+      <button type="button" class="btn" data-review-filter="wrong" aria-pressed="false">Salah</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </section>
+  <div class="layout">
+    <section class="panel question" id="question" aria-label="Soal aktif"></section>
+    <aside class="panel side" aria-labelledby="nav-title">
+      <div class="panel-head"><h2 id="nav-title">Nomor soal</h2></div>
+      <div class="progress-line"><span>Terjawab</span><strong id="progress-text">0 / 35</strong></div>
+      <progress id="progress" max="35" value="0" aria-label="Soal terjawab"></progress>
+      <nav class="grid" id="numbers" aria-label="Lompat ke soal"></nav>
+      <button class="btn btn-primary" id="submit" type="button">Periksa hasil</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </aside>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="teacher-title">
+  <div class="topline">
+    <h2 id="teacher-title">Kisi-kisi dan kunci</h2>
+    <button class="btn" id="teacher-close" type="button" autofocus>Tutup</button>
+  </div>
+  <p>Skor dihitung dari jumlah jawaban benar dibagi 35 lalu dikali 100. Isian singkat dinilai otomatis; huruf besar-kecil, spasi berlebih, dan tanda baca tidak memengaruhi pemeriksaan.</p>
+  <div class="table-wrap" id="blueprint"></div>
+  <p>Materi mengacu pada foto latihan Bab 1–4 yang diunggah. Sebanyak 28 soal LOTS dan 7 soal HOTS. Terdapat 6 soal dengan stimulus gambar.</p>
+  <details><summary>Lihat kunci, pembahasan, dan rujukan soal</summary>
+    <div class="table-wrap" id="teacher-key"></div>
+  </details>
+</dialog>
+<section id="print-sheet" aria-label="Lembar cetak"></section>
+<footer class="shell photo-sources">
+  <p>Bank soal disusun berdasarkan materi latihan Seni Budaya Bab 1–4 yang diberikan. Gambar stimulus dibuat sebagai ilustrasi pendukung latihan.</p>
+</footer>
+<script src="hasil.js"></script>
+<script>
+"use strict";
+function isSeniBudayaAnswerCorrect(answer, accepted) {
+  const normalize = value => String(value).normalize("NFKC").toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ").trim().replace(/\s+/g, " ");
+  const submitted = normalize(answer);
+  const keys = Array.isArray(accepted) ? accepted : [accepted];
+  return submitted !== "" && keys.some(key => normalize(key) === submitted);
+}
+const quizConfig = {
+  bank:"seni-budaya",
+  storageKey:"seni-budaya-kelas3-bab1-4-paket1",
+  printTitle:"Latihan Seni Budaya Kelas III SD · Bab 1–4",
+  shortLimit:80,
+  imageZoom:true,
+  isShortAnswerCorrect:isSeniBudayaAnswerCorrect
+};
+const chapters = [
+  {number:1,name:"Bab 1 · Menggambar dan Seni Dekorasi",short:"Menggambar & Dekorasi"},
+  {number:2,name:"Bab 2 · Unsur-Unsur Musik",short:"Unsur Musik"},
+  {number:3,name:"Bab 3 · Gerak Tari dan Permainan Tradisional",short:"Gerak Tari & Permainan"},
+  {number:4,name:"Bab 4 · Seni Teater dan Pantomim",short:"Teater & Pantomim"}
+];
+const svgUri = (width,height,body) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">' + body + '</svg>'
+);
+const figures = {
+  zigzag:{
+    src:svgUri(560,160,'<rect width="560" height="160" rx="18" fill="#fffdf7"/><path d="M24 105 L76 35 L128 105 L180 35 L232 105 L284 35 L336 105 L388 35 L440 105 L492 35 L536 94" fill="none" stroke="#245c85" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 126 L76 56 L128 126 L180 56 L232 126 L284 56 L336 126 L388 56 L440 126 L492 56 L536 115" fill="none" stroke="#e28a38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
+    alt:"Motif dekoratif berupa rangkaian garis zigzag berwarna biru dan jingga.",width:560,height:160
+  },
+  decorCup:{
+    src:svgUri(440,340,'<defs><linearGradient id="cup" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#e9d7b9"/></linearGradient></defs><rect width="440" height="340" rx="18" fill="#dff0f4"/><rect y="250" width="440" height="90" fill="#b77c48"/><ellipse cx="220" cy="268" rx="130" ry="18" fill="#8e5c37" opacity=".28"/><path d="M105 74 Q220 52 335 74 L306 278 Q220 300 134 278 Z" fill="url(#cup)" stroke="#9b7653" stroke-width="5"/><ellipse cx="220" cy="74" rx="115" ry="24" fill="#fffdf7" stroke="#9b7653" stroke-width="5"/><path d="M116 111 Q220 128 324 111 L320 137 Q220 153 120 137 Z" fill="#e6c84d"/><path d="M122 172 L153 145 L184 172 L215 145 L246 172 L277 145 L308 172" fill="none" stroke="#2b79a8" stroke-width="13" stroke-linejoin="round"/><path d="M132 211 Q160 184 188 211 T244 211 T300 211" fill="none" stroke="#4c9a55" stroke-width="10" stroke-linecap="round"/><g fill="#df6246"><circle cx="145" cy="123" r="7"/><circle cx="185" cy="128" r="7"/><circle cx="225" cy="130" r="7"/><circle cx="265" cy="128" r="7"/><circle cx="305" cy="123" r="7"/></g><path d="M120 243 Q220 258 320 243" fill="none" stroke="#8e65a8" stroke-width="14" stroke-linecap="round"/>'),
+    alt:"Cangkir kertas yang dihias dengan pola garis zigzag, titik, dan lengkungan daun.",width:440,height:340
+  },
+  kendang:{
+    src:svgUri(360,340,'<rect width="360" height="340" rx="18" fill="#f5f2e9"/><ellipse cx="180" cy="63" rx="105" ry="34" fill="#ead7b6" stroke="#704b2d" stroke-width="6"/><path d="M75 63 Q82 236 132 286 Q180 312 228 286 Q278 236 285 63" fill="#b77a3f" stroke="#704b2d" stroke-width="6"/><path d="M95 76 L136 278 M132 74 L157 293 M180 76 L180 300 M228 74 L203 293 M265 76 L224 278" stroke="#f1d8a8" stroke-width="7"/><path d="M90 112 Q180 139 270 112 M98 180 Q180 204 262 180 M115 244 Q180 260 245 244" fill="none" stroke="#5f3e28" stroke-width="7"/><g fill="#e9c77f"><circle cx="133" cy="145" r="8"/><circle cx="180" cy="154" r="8"/><circle cx="227" cy="145" r="8"/></g>'),
+    alt:"Ilustrasi kendang berbentuk tabung kayu dengan tali pengikat dan permukaan pukul di bagian atas.",width:360,height:340
+  },
+  piano:{
+    src:svgUri(460,300,'<rect width="460" height="300" rx="18" fill="#eef2f2"/><path d="M72 50 L388 50 L410 72 L410 248 L62 248 L62 72 Z" fill="#70452e" stroke="#3e2b23" stroke-width="7"/><path d="M82 74 L378 74 L378 116 L82 116 Z" fill="#8e5d3b"/><rect x="86" y="125" width="288" height="50" rx="4" fill="#f8f5ec" stroke="#3b302a" stroke-width="5"/><g stroke="#3b302a" stroke-width="3"><path d="M110 126 V173 M134 126 V173 M158 126 V173 M182 126 V173 M206 126 V173 M230 126 V173 M254 126 V173 M278 126 V173 M302 126 V173 M326 126 V173 M350 126 V173"/></g><g fill="#272525"><rect x="123" y="126" width="14" height="29"/><rect x="147" y="126" width="14" height="29"/><rect x="195" y="126" width="14" height="29"/><rect x="219" y="126" width="14" height="29"/><rect x="243" y="126" width="14" height="29"/><rect x="291" y="126" width="14" height="29"/><rect x="315" y="126" width="14" height="29"/></g><rect x="90" y="191" width="280" height="42" fill="#5a3928"/><path d="M100 248 L100 276 M372 248 L372 276" stroke="#3e2b23" stroke-width="10" stroke-linecap="round"/>'),
+    alt:"Ilustrasi piano tegak dengan deretan tuts putih dan hitam.",width:460,height:300
+  },
+  duck:{
+    src:svgUri(340,380,'<rect width="340" height="380" rx="18" fill="#f5f4e9"/><ellipse cx="175" cy="350" rx="105" ry="14" fill="#c9c8b9"/><circle cx="170" cy="82" r="47" fill="#f3c99e" stroke="#644a3d" stroke-width="5"/><path d="M127 78 Q130 25 177 29 Q213 31 218 76 Q192 54 169 59 Q148 58 127 78" fill="#4b3a31"/><circle cx="153" cy="84" r="5" fill="#252525"/><circle cx="187" cy="84" r="5" fill="#252525"/><path d="M157 104 Q170 116 184 104" fill="none" stroke="#9b5144" stroke-width="4" stroke-linecap="round"/><path d="M142 132 Q170 115 198 132 L218 242 Q170 262 122 242 Z" fill="#e6a64d" stroke="#654a39" stroke-width="5"/><path d="M135 151 Q92 143 67 174 Q55 190 82 205 L145 186 M205 151 Q248 143 273 174 Q285 190 258 205 L195 186" fill="none" stroke="#f3c99e" stroke-width="23" stroke-linecap="round"/><path d="M135 150 Q112 169 145 184 M205 150 Q228 169 195 184" fill="none" stroke="#654a39" stroke-width="5" stroke-linecap="round"/><path d="M145 244 L135 305 L118 332 M195 244 L207 302 L225 329" fill="none" stroke="#654a39" stroke-width="17" stroke-linecap="round"/><path d="M98 334 Q121 320 143 337 L144 350 L92 350 Z M207 333 Q230 319 249 337 L255 350 L205 350 Z" fill="#4b7c4a" stroke="#365c39" stroke-width="4"/>'),
+    alt:"Ilustrasi anak dengan kedua lengan ditekuk seperti sayap dan kaki bergerak, menirukan bebek berjalan.",width:340,height:380
+  },
+  waves:{
+    src:svgUri(520,220,'<rect width="520" height="220" rx="18" fill="#e6f3f7"/><circle cx="420" cy="48" r="25" fill="#f4cf6a"/><path d="M0 105 Q55 70 110 105 T220 105 T330 105 T440 105 T550 105 V220 H0 Z" fill="#6ab0c6"/><path d="M0 135 Q55 100 110 135 T220 135 T330 135 T440 135 T550 135" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M0 172 Q55 137 110 172 T220 172 T330 172 T440 172 T550 172" fill="none" stroke="#d9f4f5" stroke-width="9" stroke-linecap="round"/><path d="M0 199 Q55 180 110 199 T220 199 T330 199 T440 199 T550 199" fill="none" stroke="#287c9b" stroke-width="6" stroke-linecap="round"/>'),
+    alt:"Ilustrasi ombak laut bergulung dengan buih putih.",width:520,height:220
+  }
+};
+const questions = [
+  {number:1,chapter:1,level:"C1",prompt:"Perbandingan antarbagian benda saat membuat gambar disebut ....",options:["proporsi","perspektif","komposisi"],key:0,explanation:"Proporsi adalah perbandingan ukuran bagian-bagian suatu benda agar gambar tampak seimbang."},
+  {number:2,chapter:1,level:"C1",prompt:"Benda yang akan digambar disebut .... gambar.",options:["objek","media","komposisi"],key:0,explanation:"Objek adalah benda atau hal yang menjadi sasaran saat digambar."},
+  {number:3,chapter:1,level:"C2",prompt:"Setelah mengenali lingkungan dan membuat sketsa, tahapan akhir dalam menggambar adalah ....",options:["mewarnai","membuat sketsa","menentukan objek"],key:0,explanation:"Mewarnai dilakukan setelah objek dikenali dan sketsa selesai dibuat."},
+  {number:4,chapter:1,level:"C2",prompt:"Komik yang dibuat dengan memotong beberapa gambar lalu menempelkannya di kertas hingga menjadi cerita disebut komik ....",options:["montase","mozaik","objektif"],key:0,explanation:"Komik montase dibuat dengan menggabungkan potongan-potongan gambar menjadi sebuah cerita."},
+  {number:5,chapter:1,level:"C1",prompt:"Sifat permukaan benda yang dapat dilihat dan diraba disebut ....",options:["tekstur","dekorasi","komposisi"],key:0,explanation:"Tekstur adalah sifat permukaan benda yang dapat dikenali melalui penglihatan dan perabaan."},
+  {number:6,chapter:1,level:"C2",prompt:"Contoh tekstur semu dapat ditemukan pada ....",options:["lukisan","kerikil","kayu asli"],key:0,explanation:"Tekstur semu hanya tampak pada gambar atau lukisan, tetapi tidak benar-benar terasa saat diraba."},
+  {number:7,chapter:1,level:"C3",prompt:"Perhatikan cangkir yang dihias pada gambar. Tujuan penggunaan gambar dekoratif pada benda tersebut adalah ....",figure:"decorCup",options:["memperindah tampilan benda","mengubah bahan dasar benda","membuat benda menghasilkan bunyi"],key:0,explanation:"Gambar dekoratif digunakan untuk memperindah dan membuat tampilan benda lebih menarik."},
+  {number:8,chapter:1,level:"C2",prompt:"Perhatikan pola pada gambar. Unsur gambar dekoratif yang paling menonjol adalah ....",figure:"zigzag",options:["garis","titik","warna"],key:0,explanation:"Pola zigzag terbentuk dari rangkaian garis yang saling menyambung."},
+  {number:9,chapter:2,level:"C2",prompt:"Perhatikan gambar alat musik berikut. Alat musik tersebut dimainkan dengan cara ....",figure:"kendang",options:["digesek","dipukul","ditiup"],key:1,explanation:"Kendang menghasilkan bunyi ketika bagian membrannya dipukul dengan tangan."},
+  {number:10,chapter:2,level:"C1",prompt:"Angklung termasuk jenis alat musik ....",options:["melodis","ritmis","harmonis"],key:0,explanation:"Angklung dapat menghasilkan nada-nada untuk memainkan melodi."},
+  {number:11,chapter:2,level:"C1",prompt:"Alat musik yang dimainkan dengan cara ditiup adalah ....",options:["suling","gitar","piano"],key:0,explanation:"Suling dimainkan dengan meniup bagian lubangnya sehingga udara bergetar dan menghasilkan bunyi."},
+  {number:12,chapter:2,level:"C2",prompt:"Perhatikan gambar alat musik berikut. Alat musik tersebut dimainkan dengan cara ....",figure:"piano",options:["digesek","ditekan","dipukul"],key:1,explanation:"Piano dimainkan dengan menekan tuts untuk menghasilkan nada."},
+  {number:13,chapter:2,level:"C1",prompt:"Biola dibunyikan dengan cara ....",options:["digesek","dipetik","ditiup"],key:0,explanation:"Senar biola bergetar ketika digesek menggunakan busur biola."},
+  {number:14,chapter:2,level:"C1",prompt:"Cepat atau lambatnya sebuah lagu disebut ....",options:["tempo","nada","interval"],key:0,explanation:"Tempo menunjukkan cepat-lambatnya lagu dimainkan atau dinyanyikan."},
+  {number:15,chapter:2,level:"C4",prompt:"Leni memainkan beberapa nada piano secara bersamaan. Wina juga memainkan beberapa nada secara bersamaan. Ketika bunyi nada-nada itu terdengar selaras, keselarasan tersebut disebut ....",options:["harmoni","tempo","birama"],key:0,explanation:"Harmoni adalah keselarasan bunyi beberapa nada ketika dibunyikan bersama."},
+  {number:16,chapter:2,level:"C2",prompt:"Bunyi yang teratur dan berulang dalam musik dinamakan ....",options:["irama","warna","tekstur"],key:0,explanation:"Irama merupakan bunyi atau ketukan yang tersusun teratur dan berulang."},
+  {number:17,chapter:3,level:"C1",prompt:"Gerak yang dilakukan dalam kegiatan sehari-hari disebut juga gerak ....",options:["wantah","murni","maknawi"],key:0,explanation:"Gerak wantah adalah gerak sehari-hari yang dilakukan secara alami."},
+  {number:18,chapter:3,level:"C2",prompt:"Gerak murni dalam tari lebih mengutamakan faktor ....",options:["keindahan gerak","cerita yang disampaikan","peniruan suara hewan"],key:0,explanation:"Gerak murni tidak menyampaikan makna tertentu, tetapi lebih mengutamakan keindahan gerak."},
+  {number:19,chapter:3,level:"C3",prompt:"Anak pada gambar menirukan gerak ....",figure:"duck",options:["katak meloncat","harimau berlari","bebek berjalan"],key:2,explanation:"Posisi lengan yang ditekuk menyerupai sayap dan langkah kaki menggambarkan gerak bebek berjalan."},
+  {number:20,chapter:3,level:"C4",prompt:"Tari Merak dari Jawa Barat menggambarkan kelincahan burung merak. Gerak yang menirukan gerak burung tersebut termasuk gerak ....",options:["imitatif","mimitif","maknawi"],key:0,explanation:"Gerak imitatif adalah gerak tari yang menirukan gerak hewan atau gejala alam."},
+  {number:21,chapter:3,level:"C2",prompt:"Salah satu contoh gerak mimitif pada tari tradisional Jawa adalah ....",options:["ukel","sindet","ulap-ulap"],key:2,explanation:"Ulap-ulap merupakan salah satu contoh gerak mimitif dalam tari tradisional Jawa."},
+  {number:22,chapter:3,level:"C1",prompt:"Permainan yang biasa dimainkan anak-anak di suatu daerah secara turun-temurun disebut permainan ....",options:["tradisional","nasional","modern"],key:0,explanation:"Permainan tradisional diwariskan dan dimainkan secara turun-temurun di suatu daerah."},
+  {number:23,chapter:3,level:"C4",prompt:"Sekelompok siswa ingin mencoba permainan tradisional dari Nusa Tenggara Timur yang menggunakan bilah-bilah bambu. Permainan yang tepat adalah ....",options:["rangku alu","engklek","gasing"],key:0,explanation:"Rangku Alu merupakan permainan tradisional dari NTT yang menggunakan bilah bambu."},
+  {number:24,chapter:4,level:"C2",prompt:"Dalam seni teater, peran tokoh dapat diekspresikan menggunakan suara dan ....",options:["gerak tubuh","gambar","tulisan"],key:0,explanation:"Pemain teater menyampaikan peran melalui suara, dialog, ekspresi, dan gerak tubuh."},
+  {number:25,chapter:4,level:"C1",prompt:"Fabel adalah cerita yang tokoh-tokohnya berupa ....",options:["hewan","benda mati","tokoh sejarah"],key:0,explanation:"Fabel merupakan cerita yang menggunakan hewan sebagai tokoh."},
+  {number:26,chapter:4,level:"C1",prompt:"Suara harimau yang biasa ditirukan saat bermain peran adalah ....",options:["meong-meong","aum-aum","kukuruyuk"],key:1,explanation:"Suara harimau sering ditirukan dengan bunyi aum-aum."},
+  {number:27,chapter:4,level:"C4",prompt:"Perhatikan gambar peristiwa alam berikut. Bunyi yang paling sesuai dengan gambar tersebut adalah ....",figure:"waves",options:["ombak bergulung","orang bernyanyi","orang tertawa"],key:0,explanation:"Gambar menunjukkan ombak di laut. Bunyi ombak merupakan bunyi yang berasal dari peristiwa alam."},
+  {number:28,chapter:4,level:"C2",prompt:"Cara bermain peran tanpa berbicara dan hanya mengandalkan gerak tubuh disebut ....",options:["drama","komedi","pantomim"],key:2,explanation:"Pantomim menyampaikan cerita atau perasaan melalui gerak tubuh dan ekspresi tanpa dialog lisan."},
+  {number:29,chapter:4,level:"C4",prompt:"Saat memerankan siswa yang akan berangkat ke sekolah, benda yang paling tepat digunakan sebagai properti adalah ....",options:["tas sekolah","latar belakang panggung","seragam yang dikenakan"],key:0,explanation:"Tas sekolah merupakan benda pendukung yang dapat dibawa pemain saat memerankan siswa."},
+  {number:30,chapter:4,level:"C4",prompt:"Dalam sebuah pementasan, pemain mengenakan pakaian khusus agar sesuai dengan tokoh yang diperankan. Pakaian tersebut disebut ....",options:["kostum","properti","latar belakang panggung"],key:0,explanation:"Kostum adalah pakaian yang dikenakan pemain untuk menggambarkan tokoh dalam pementasan."},
+  {number:31,chapter:1,level:"C1",prompt:"Perbandingan ukuran antarbagian benda saat menggambar disebut ....",key:["proporsi"],explanation:"Proporsi menunjukkan perbandingan ukuran antarbagian benda."},
+  {number:32,chapter:2,level:"C1",prompt:"Jarak antara satu nada dan nada lainnya disebut ....",key:["interval"],explanation:"Interval adalah jarak antara satu nada dengan nada lainnya."},
+  {number:33,chapter:3,level:"C1",prompt:"Gerak sehari-hari disebut juga gerak ....",key:["wantah"],explanation:"Gerak wantah merupakan gerak yang biasa dilakukan dalam kehidupan sehari-hari."},
+  {number:34,chapter:4,level:"C1",prompt:"Bermain peran tanpa berbicara dan mengandalkan gerak tubuh disebut ....",key:["pantomim","pantomime"],explanation:"Pantomim menyampaikan cerita tanpa dialog lisan, dengan mengandalkan gerak tubuh dan ekspresi."},
+  {number:35,chapter:4,level:"C4",prompt:"Sebutkan satu properti yang dapat dibawa saat memerankan siswa yang berangkat ke sekolah.",key:["tas sekolah","tas","ransel","buku","buku pelajaran"],explanation:"Contoh properti yang sesuai adalah tas sekolah atau buku pelajaran."}
+];
+</script>
+<script src="matematika.js"></script>
+</body>
+</html>
