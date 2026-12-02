@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143e34">
+<title>English Practice · Kelas III SD · Unit 1–3</title>
+<style>
+:root{color-scheme:light;--bg:#f2f1e9;--paper:#fffefa;--ink:#193d33;--muted:#4d6259;--line:#d7e2d8;--soft:#e9f1e7;--accent:#dbed98;--dark:#143e34;--red:#a43333;--red-bg:#fff0ee;--shadow:0 12px 34px #193d3310}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.48}
+a{color:inherit}
+:focus-visible{outline:3px solid #2b705a;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{max-width:1176px;margin:0 auto;padding-inline:clamp(16px,4vw,42px)}
+.mast{background:var(--dark);color:#fff}
+.mast .shell{padding-top:20px;padding-bottom:32px}
+.topline,.hero,.actions,.panel-head,.progress-line,.card-bottom,.section-intro,.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{margin:0;font-weight:750;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.hero{align-items:end}
+.hero h1{font-size:clamp(2.02rem,5.4vw,3.55rem);letter-spacing:-.055em;line-height:1.06;margin:24px 0 8px}
+.hero p{margin:0;color:#e1eddf}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;padding:9px 15px;font-weight:700;font-size:.92rem}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn-primary{background:var(--dark);color:white;border-color:var(--dark)}
+.btn-primary:hover:not(:disabled){background:#22624e}
+.mast .btn{background:#214e43;border-color:#53796e;color:#fff}
+.mast .btn:hover{background:#316357}
+.mast :focus-visible{outline-color:var(--accent)}
+.subject-home{display:inline-flex;align-items:center;text-decoration:none}
+main.shell{padding-block:24px 42px}
+.identity{margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:4px 20px;align-items:center}
+.identity label{display:block;font-size:1.05rem;font-weight:740}
+.identity p{margin:3px 0 0;color:var(--muted);font-size:.89rem}
+.identity input{min-width:0;width:100%;min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.identity input[aria-invalid=true]{border-color:var(--red)}
+.identity .name-error{color:var(--red);font-weight:650;grid-column:2}
+.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0 0 18px}
+.chapter{min-width:0;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:730}
+.chapter small{display:block;color:var(--muted);font-size:.74rem}
+.chapter[aria-current=true]{background:var(--soft);border-color:#467a62}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,25px);box-shadow:var(--shadow)}
+.panel h2,.panel h3,.panel p{margin-top:0}
+.section-intro{margin:0 0 12px;align-items:baseline}
+.section-intro h2{font-size:clamp(1rem,2.1vw,1.15rem);margin:0}
+.section-intro span{color:var(--muted);font-size:.81rem;font-weight:680}
+.question fieldset{min-inline-size:0;border:0;padding:0;margin:0}
+.question legend{margin:0 0 16px;padding:0;font-weight:720;font-size:clamp(1.14rem,2.3vw,1.43rem);line-height:1.38;letter-spacing:-.012em}
+.stimulus{margin:0 0 16px}
+.stimulus img{display:block;width:100%;max-width:580px;max-height:370px;height:auto;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+.stimulus figcaption{margin-top:5px;font-size:.78rem;color:var(--muted)}
+.figure-link{display:inline-block;margin-top:5px;color:var(--dark);font-size:.85rem;font-weight:680;text-underline-offset:.15em}
+.image-instruction{margin:0 0 8px;color:var(--muted)}
+.situation{padding:12px 16px;border-left:4px solid #73925d;background:#f1f5ec;margin:0 0 14px;border-radius:4px;line-height:1.5}
+.situation strong{font-size:.85em}
+.situation p{margin:3px 0;white-space:pre-line}
+.options{display:grid;gap:8px}
+.option{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;min-height:53px;border:1px solid var(--line);border-radius:10px;background:white;padding:8px 11px;cursor:pointer}
+.option:hover{border-color:#6c947b}
+.option:has(input:checked){background:var(--soft);border-color:#467a62}
+.option:has(input:focus-visible){outline:3px solid #2b705a;outline-offset:2px}
+.option input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.letter{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:750;background:#f0f3ee}
+.option:has(input:checked) .letter,.option.correct .letter{background:var(--dark);color:white;border-color:var(--dark)}
+.option.correct{background:#e8f4e8;border-color:#4c8769;cursor:default}
+.option.wrong:has(input:checked){background:var(--red-bg);border-color:#cd8181;cursor:default}
+.option.wrong:has(input:checked) .letter{background:var(--red);border-color:var(--red);color:white}
+.option:has(:disabled){cursor:default}
+.short-answer{display:block;margin-bottom:5px;font-weight:700}
+.short-input{width:min(100%,23rem);min-height:44px;border:1px solid #789887;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:8px 12px}
+.short-input[readonly]{background:var(--soft)}
+.answer-note{background:var(--soft);border-radius:10px;padding:11px 13px;margin:14px 0 0!important}
+.answer-note strong{display:block;margin-bottom:3px}
+.card-bottom{margin-top:19px;padding-top:15px;border-top:1px solid var(--line)}
+.side{position:sticky;top:12px;padding:16px}
+.side h2{font-size:1rem;margin:0}
+.progress-line{font-size:.87rem;margin-top:10px}
+progress{appearance:none;width:100%;height:9px;margin:8px 0 14px;border:0;background:var(--soft);border-radius:12px;display:block;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--soft);border-radius:12px}
+progress::-webkit-progress-value{background:#427d5c;border-radius:12px}
+progress::-moz-progress-bar{background:#427d5c;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.jump{height:35px;padding:0;background:#fff;border:1px solid var(--line);border-radius:7px;font-weight:700;font-size:.8rem}
+.jump:hover{border-color:#467a62}
+.jump.done{background:var(--soft);border-color:#88a992}
+.jump.wrong{background:var(--red-bg);border-color:#cb8b8b;color:#842525}
+.jump[aria-current=true]{outline:2px solid var(--dark);outline-offset:0}
+.side>.btn{width:100%}
+.status{margin:10px 0 0!important;color:var(--red);font-weight:650;font-size:.88rem}
+.result{margin:0 0 18px}
+.result h2{margin-bottom:4px}
+.result p{margin-bottom:8px;color:var(--muted)}
+.result-top{align-items:flex-start}
+#result-student-name{overflow-wrap:anywhere}
+.score{font-size:2.2rem;line-height:1;font-weight:820;letter-spacing:-.04em}
+.score span{font-size:1rem;letter-spacing:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:9px;padding:9px;font-size:.83rem}
+.stats strong{display:block;font-size:1.03rem}
+.review{margin:0 0 18px}
+.review h2{margin:0}
+.review-filters{margin:14px 0 10px;justify-content:flex-start;gap:7px}
+.review-filters .btn[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.review-list{display:grid;gap:6px}
+.review-item{margin:0;border:1px solid var(--line);border-radius:9px;background:#fff}
+.review-item summary{padding:10px 12px;cursor:pointer}
+.review-mark{display:inline-block;margin-inline:4px 6px;padding:1px 7px;border-radius:5px;background:#e8f4e8;color:#235c41;font-size:.8rem}
+.review-item.is-wrong .review-mark{background:var(--red-bg);color:#842525}
+.review-body{padding:2px 14px 10px}
+.review-body p{margin:4px 0 8px}
+.review-body .stimulus img{max-width:420px}
+.empty-review{margin:8px 0!important;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--paper);max-width:min(760px,calc(100% - 24px));width:100%;max-height:88vh;padding:clamp(14px,3vw,24px);box-shadow:0 15px 60px #0003}
+dialog::backdrop{background:#10332999}
+dialog h2{margin:0}
+dialog h3{margin:17px 0 6px}
+dialog p{margin:9px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.table-wrap{overflow:auto}
+details{margin-top:11px}
+summary{cursor:pointer;font-weight:700}
+#print-sheet{display:none}
+.photo-sources{padding-bottom:32px;color:var(--muted);font-size:.86rem}
+@media(max-width:835px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:470px){.identity{grid-template-columns:minmax(0,1fr);gap:8px}.identity .name-error{grid-column:1}.chapter{padding:7px 9px}.grid{grid-template-columns:repeat(7,minmax(0,1fr))}.jump{height:38px}.hero h1{margin-top:22px}.mast .shell{padding-bottom:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff;color:#111;font-size:10.5pt}
+.mast,main.shell,dialog,noscript{display:none!important}
+#print-sheet{display:block}
+#print-sheet h1{font-size:18pt;margin:0 0 4pt}
+#print-sheet h2{font-size:13pt;margin:13pt 0 5pt;break-after:avoid}
+#print-sheet p{margin:0 0 4pt}
+.print-question{break-inside:avoid;margin-bottom:8pt}
+.print-question ol{margin:3pt 0 0;padding-left:23pt}
+.print-question img{width:65mm;max-width:100%;max-height:52mm;height:auto;object-fit:contain;display:block;margin:4pt 0}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="shell">
+    <div class="topline">
+      <p class="brand">English · Kelas III SD</p>
+      <div class="actions">
+        <a class="btn subject-home" href="./">Pilih mata pelajaran</a>
+        <button class="btn" id="print" type="button">Cetak soal</button>
+        <button class="btn" id="teacher-open" type="button">Topics &amp; answer key</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>English Practice · Unit 1–3</h1>
+        <p>30 multiple choice A–C · 5 short answers · <span id="illustrated-count"></span> soal bergambar</p>
+      </div>
+    </div>
+  </div>
+</header>
+<noscript><p class="shell">Aktifkan JavaScript di browser untuk membuka latihan ini.</p></noscript>
+<main class="shell">
+  <section class="panel identity" aria-labelledby="student-label">
+    <div>
+      <label for="student-name" id="student-label">Nama siswa</label>
+      <p id="name-hint">Enter your name and answer every question. Your score and answers can be sent to the teacher's record.</p>
+    </div>
+    <input type="text" id="student-name" name="student-name" maxlength="100" autocomplete="name" placeholder="Masukkan nama lengkap" aria-describedby="name-hint name-error" required>
+    <p class="name-error" id="name-error" role="status" hidden></p>
+  </section>
+  <nav class="chapters" id="chapters" aria-label="Pilih bab"></nav>
+  <section class="panel result" id="result" aria-labelledby="result-title" hidden></section>
+  <section class="panel review" id="review" aria-labelledby="review-title" hidden>
+    <div class="panel-head">
+      <h2 id="review-title" tabindex="-1">Tinjauan jawaban</h2>
+      <button type="button" class="btn" id="review-close">Tutup tinjauan</button>
+    </div>
+    <div class="actions review-filters" id="review-filters" role="group" aria-label="Filter jawaban">
+      <button type="button" class="btn" data-review-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="btn" data-review-filter="correct" aria-pressed="false">Benar</button>
+      <button type="button" class="btn" data-review-filter="wrong" aria-pressed="false">Salah</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </section>
+  <div class="layout">
+    <section class="panel question" id="question" aria-label="Soal aktif"></section>
+    <aside class="panel side" aria-labelledby="nav-title">
+      <div class="panel-head"><h2 id="nav-title">Nomor soal</h2></div>
+      <div class="progress-line"><span>Terjawab</span><strong id="progress-text">0 / 35</strong></div>
+      <progress id="progress" max="35" value="0" aria-label="Soal terjawab"></progress>
+      <nav class="grid" id="numbers" aria-label="Lompat ke soal"></nav>
+      <button class="btn btn-primary" id="submit" type="button">Periksa hasil</button>
+      <p class="status" id="status" role="status" hidden></p>
+    </aside>
+  </div>
+</main>
+<dialog id="teacher" aria-labelledby="teacher-title">
+  <div class="topline">
+    <h2 id="teacher-title">Topics and answer key</h2>
+    <button class="btn" id="teacher-close" type="button" autofocus>Tutup</button>
+  </div>
+  <p>Skor dihitung dari jumlah jawaban benar dibagi 35 lalu dikali 100. Isian singkat dinilai otomatis; huruf besar-kecil, spasi berlebih, dan tanda baca tidak memengaruhi pemeriksaan.</p>
+  <div class="table-wrap" id="blueprint"></div>
+  <p>Topics: My Self, My Family, family activities at home, and parts of the house. The package has 28 LOTS questions, 7 HOTS questions, and 6 picture-based questions.</p>
+  <details><summary>Lihat kunci, pembahasan, dan rujukan soal</summary>
+    <div class="table-wrap" id="teacher-key"></div>
+  </details>
+</dialog>
+<section id="print-sheet" aria-label="Lembar cetak"></section>
+<footer class="shell photo-sources">
+  <p>This English practice package covers My Self, My Family, My Family's Activities at Home, and Parts of My House. Picture prompts are original learning illustrations.</p>
+</footer>
+<script src="hasil.js"></script>
+<script>
+"use strict";
+function isEnglishAnswerCorrect(answer, accepted) {
+  const normalize = value => String(value).normalize("NFKC").toLowerCase()
+    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").trim().replace(/\\s+/g, " ");
+  const submitted = normalize(answer);
+  const keys = Array.isArray(accepted) ? accepted : [accepted];
+  return submitted !== "" && keys.some(key => normalize(key) === submitted);
+}
+const quizConfig = {
+  bank:"bahasa-inggris",
+  storageKey:"bahasa-inggris-kelas3-unit1-3-paket1",
+  printTitle:"English Practice · Kelas III SD · Unit 1–3",
+  shortLimit:80,
+  imageZoom:true,
+  isShortAnswerCorrect:isEnglishAnswerCorrect
+};
+const chapters = [
+  {number:1,name:"Unit 1 · My Self",short:"My Self"},
+  {number:2,name:"Unit 2 · My Family",short:"My Family"},
+  {number:3,name:"Unit 3 · Activities at Home & Parts of My House",short:"Home Activities"}
+];
+const svgUri = (width,height,body) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">' + body + '</svg>'
+);
+const figures = {
+  family:{
+    src:svgUri(520,300,'<rect width="520" height="300" rx="18" fill="#e7f2f5"/><circle cx="430" cy="54" r="27" fill="#f2c86b"/><path d="M0 232 Q120 194 240 232 T520 232 V300 H0Z" fill="#9dc78a"/><g stroke="#604536" stroke-width="5"><circle cx="126" cy="91" r="30" fill="#b87952"/><path d="M82 138 Q126 112 170 138 L185 239 L67 239Z" fill="#4c79a6"/><circle cx="246" cy="82" r="31" fill="#d99a70"/><path d="M201 130 Q246 105 291 130 L305 239 L187 239Z" fill="#c96e69"/><circle cx="365" cy="117" r="23" fill="#b87952"/><path d="M331 153 Q365 133 399 153 L407 239 L323 239Z" fill="#e1b84e"/><circle cx="451" cy="123" r="22" fill="#e0ad86"/><path d="M420 158 Q451 139 482 158 L490 239 L412 239Z" fill="#7e9b70"/></g><g fill="#332c29"><path d="M95 67 Q96 48 127 49 Q155 52 158 78 Q132 65 95 78Z"/><path d="M214 60 Q220 42 248 46 Q276 48 278 73 Q249 62 214 72Z"/><path d="M347 95 Q354 77 375 82 Q391 85 390 102 Q367 94 347 105Z"/><path d="M433 103 Q439 86 457 88 Q473 90 475 108 Q453 100 433 111Z"/></g><path d="M0 255 H520" stroke="#6f9d60" stroke-width="5"/>'),
+    alt:"A family picture showing a father, mother, brother, and sister standing together.",width:520,height:300
+  },
+  reading:{
+    src:svgUri(440,320,'<rect width="440" height="320" rx="18" fill="#e8f2f4"/><rect y="254" width="440" height="66" fill="#c9a77b"/><circle cx="222" cy="75" r="38" fill="#d69a70" stroke="#624638" stroke-width="4"/><path d="M183 68 Q185 26 225 30 Q260 34 260 72 Q232 54 183 77" fill="#47372f"/><path d="M177 122 Q222 98 267 122 L290 242 L154 242Z" fill="#7b9d73" stroke="#624638" stroke-width="5"/><path d="M181 153 L139 202 M262 153 L300 202" stroke="#d69a70" stroke-width="18" stroke-linecap="round"/><path d="M128 183 Q175 163 218 187 L218 246 Q170 224 128 245Z" fill="#fff7e6" stroke="#4e6782" stroke-width="5"/><path d="M218 187 Q260 163 310 183 L310 245 Q262 224 218 246Z" fill="#fff7e6" stroke="#4e6782" stroke-width="5"/><path d="M218 188 V245" stroke="#4e6782" stroke-width="4"/><path d="M149 202 L193 193 M237 194 L286 202" stroke="#d4b16b" stroke-width="4"/>'),
+    alt:"A child sitting and reading an open book.",width:440,height:320
+  },
+  kitchen:{
+    src:svgUri(480,320,'<rect width="480" height="320" rx="18" fill="#f4eee2"/><rect y="225" width="480" height="95" fill="#c79b6b"/><rect x="40" y="80" width="120" height="105" rx="8" fill="#b7d3d0" stroke="#72553c" stroke-width="6"/><path d="M100 80 V185 M40 132 H160" stroke="#fff" stroke-width="6"/><rect x="215" y="183" width="190" height="45" rx="7" fill="#79543b"/><rect x="250" y="133" width="108" height="50" rx="9" fill="#687b80"/><path d="M264 133 Q304 91 344 133" fill="#e3e8e5" stroke="#53676b" stroke-width="5"/><path d="M278 122 Q304 97 331 122" fill="none" stroke="#fff" stroke-width="6"/><circle cx="304" cy="157" r="12" fill="#e0a44e"/><circle cx="304" cy="157" r="4" fill="#75513c"/><circle cx="104" cy="51" r="24" fill="#d79b70" stroke="#634638" stroke-width="4"/><path d="M78 50 Q79 18 108 24 Q130 27 130 53 Q105 39 78 58" fill="#47372f"/><path d="M70 84 Q104 65 138 84 L150 175 L58 175Z" fill="#d17d67" stroke="#634638" stroke-width="5"/><path d="M136 106 L208 145" stroke="#d79b70" stroke-width="18" stroke-linecap="round"/><path d="M209 145 L252 145" stroke="#d79b70" stroke-width="15" stroke-linecap="round"/><path d="M240 183 H375" stroke="#523c2e" stroke-width="8"/>'),
+    alt:"A mother cooking food in a kitchen beside a stove and cooking pot.",width:480,height:320
+  },
+  garden:{
+    src:svgUri(480,320,'<rect width="480" height="320" rx="18" fill="#e6f1ed"/><circle cx="407" cy="55" r="27" fill="#f2c96e"/><path d="M0 222 Q100 185 220 222 T480 222 V320 H0Z" fill="#8cbd77"/><path d="M80 220 V142 M80 171 Q36 142 36 117 Q75 113 80 171 M80 190 Q122 151 142 165 Q132 205 80 190" fill="#4d9658"/><path d="M365 224 V138 M365 165 Q330 134 320 109 Q355 104 365 165 M365 184 Q405 145 429 160 Q415 198 365 184" fill="#4d9658"/><circle cx="212" cy="73" r="31" fill="#c98f67" stroke="#604638" stroke-width="4"/><path d="M181 68 Q182 32 214 35 Q245 39 245 71 Q213 54 181 77" fill="#45372f"/><path d="M171 116 Q212 94 253 116 L270 224 L153 224Z" fill="#527ba1" stroke="#604638" stroke-width="5"/><path d="M177 131 L130 177 M249 132 L304 167" stroke="#c98f67" stroke-width="17" stroke-linecap="round"/><path d="M302 164 Q330 179 344 202" stroke="#83b8d8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M342 200 Q355 211 367 199" stroke="#83b8d8" stroke-width="7" fill="none"/><path d="M180 224 L173 284 M240 224 L249 284" stroke="#4a4038" stroke-width="17" stroke-linecap="round"/><path d="M155 286 H191 M234 286 H267" stroke="#4a4038" stroke-width="11" stroke-linecap="round"/>'),
+    alt:"A father watering green plants in the garden.",width:480,height:320
+  },
+  cleaning:{
+    src:svgUri(520,320,'<rect width="520" height="320" rx="18" fill="#f3efe5"/><rect y="246" width="520" height="74" fill="#cba77b"/><rect x="35" y="58" width="135" height="112" rx="8" fill="#b7d7d4" stroke="#72553c" stroke-width="6"/><path d="M102 58 V170 M35 114 H170" stroke="#fff" stroke-width="6"/><circle cx="272" cy="80" r="27" fill="#c98f67" stroke="#604638" stroke-width="4"/><path d="M245 76 Q247 46 276 50 Q299 52 301 82 Q276 65 245 85" fill="#44372f"/><path d="M239 118 Q272 101 305 118 L316 222 L228 222Z" fill="#d17d67" stroke="#604638" stroke-width="5"/><path d="M239 135 L194 196 M304 136 L345 185" stroke="#c98f67" stroke-width="16" stroke-linecap="round"/><path d="M185 189 L160 273" stroke="#98703e" stroke-width="8"/><path d="M132 272 Q162 255 187 272 L180 288 H137Z" fill="#b58a4e"/><circle cx="403" cy="91" r="23" fill="#d79b70" stroke="#604638" stroke-width="4"/><path d="M381 86 Q382 58 406 64 Q427 66 427 92 Q405 77 381 97" fill="#47372f"/><path d="M376 124 Q403 107 430 124 L438 210 L367 210Z" fill="#70986c" stroke="#604638" stroke-width="5"/><path d="M378 143 L350 184 M427 143 L451 183" stroke="#d79b70" stroke-width="14" stroke-linecap="round"/><rect x="350" y="210" width="98" height="25" rx="7" fill="#b9c7d1"/>'),
+    alt:"Family members tidying their home, with one person sweeping the floor.",width:520,height:320
+  },
+  house:{
+    src:svgUri(540,340,'<rect width="540" height="340" rx="18" fill="#e8f1f2"/><path d="M0 284 H540 V340 H0Z" fill="#9ec28b"/><path d="M80 150 L270 35 L460 150 V290 H80Z" fill="#f2d8ae" stroke="#79563b" stroke-width="8"/><path d="M54 153 L270 18 L486 153" fill="none" stroke="#9b5e45" stroke-width="19" stroke-linejoin="round"/><rect x="113" y="172" width="122" height="98" fill="#d9e9ee" stroke="#79563b" stroke-width="6"/><path d="M174 172 V270 M113 221 H235" stroke="#fff" stroke-width="5"/><rect x="258" y="172" width="105" height="98" fill="#c2d8ad" stroke="#79563b" stroke-width="6"/><rect x="385" y="172" width="48" height="118" fill="#9a6846" stroke="#79563b" stroke-width="6"/><circle cx="420" cy="232" r="4" fill="#f5d27b"/><rect x="130" y="105" width="64" height="39" fill="#e9f5f5" stroke="#79563b" stroke-width="5"/><path d="M162 105 V144 M130 124 H194" stroke="#fff" stroke-width="4"/><path d="M283 198 H338 M283 221 H338" stroke="#8a9b79" stroke-width="5"/><path d="M278 260 H343" stroke="#8a9b79" stroke-width="5"/><path d="M0 290 Q50 262 100 290 T200 290 T300 290 T400 290 T540 290" fill="none" stroke="#5b9a5e" stroke-width="8"/>'),
+    alt:"A simple picture of a family house with a front door and several windows.",width:540,height:340
+  }
+};
+const questions = [
+  {number:1,chapter:1,level:"C1",prompt:"Read the sentence: “Hello! My name is Nisa.” What is the girl's name?",options:["Nisa","Rani","Siti"],key:0,explanation:"The sentence says, “My name is Nisa.” So, her name is Nisa."},
+  {number:2,chapter:1,level:"C1",prompt:"Complete the sentence: “My name ___ Beni.”",options:["am","is","are"],key:1,explanation:"Use “is” with “My name”: My name is Beni."},
+  {number:3,chapter:1,level:"C2",prompt:"Which sentence is used to introduce yourself?",options:["My name is Raka.","Where is my bag?","This is a chair."],key:0,explanation:"“My name is Raka” is a simple way to tell someone your name."},
+  {number:4,chapter:1,level:"C2",prompt:"A: “What is your name?” B: “...” Choose the best answer.",options:["I am fine.","My name is Sinta.","Good night."],key:1,explanation:"The question asks for a name, so answer: My name is Sinta."},
+  {number:5,chapter:1,level:"C1",prompt:"“My favorite activity is singing.” What activity does the speaker like?",options:["Singing","Swimming","Drawing"],key:0,explanation:"The phrase “favorite activity” tells us the activity the speaker likes most."},
+  {number:6,chapter:1,level:"C2",prompt:"Which activity means “membaca buku” in English?",options:["Playing football","Reading a book","Riding a bicycle"],key:1,explanation:"“Reading a book” means membaca buku."},
+  {number:7,chapter:1,level:"C3",prompt:"Look at the picture. What is the girl doing?",figure:"reading",options:["She is sleeping.","She is reading a book.","She is cooking."],key:1,explanation:"The girl is holding and reading an open book."},
+  {number:8,chapter:1,level:"C2",prompt:"Rafi likes cycling. Which activity is his favorite?",options:["Cycling","Dancing","Swimming"],key:0,explanation:"Rafi likes cycling, so his favorite activity is cycling."},
+  {number:9,chapter:2,level:"C1",prompt:"Your mother's mother is your ....",options:["grandmother","aunt","sister"],key:0,explanation:"Your mother's mother is your grandmother."},
+  {number:10,chapter:2,level:"C1",prompt:"Your father's father is your ....",options:["brother","grandfather","uncle"],key:1,explanation:"Your father's father is your grandfather."},
+  {number:11,chapter:2,level:"C1",prompt:"Your father's sister is your ....",options:["aunt","mother","grandmother"],key:0,explanation:"Your father's sister is your aunt."},
+  {number:12,chapter:2,level:"C1",prompt:"Your mother's brother is your ....",options:["cousin","uncle","grandfather"],key:1,explanation:"Your mother's brother is your uncle."},
+  {number:13,chapter:2,level:"C4",prompt:"Tono has one brother and two sisters. How many siblings does Tono have?",options:["Two","Three","Four"],key:1,explanation:"One brother plus two sisters makes three siblings."},
+  {number:14,chapter:2,level:"C2",prompt:"Read: “This is my father. His name is Mr. Bima.” Who is Mr. Bima?",options:["His father","His brother","His grandfather"],key:0,explanation:"The sentence tells us that Mr. Bima is the speaker's father."},
+  {number:15,chapter:2,level:"C2",prompt:"Look at the picture. What are the people in the picture?",figure:"family",options:["A family","A team of doctors","A group of teachers"],key:0,explanation:"The picture shows family members standing together."},
+  {number:16,chapter:2,level:"C1",prompt:"Read: “My family is from Pontianak.” Where is the family from?",options:["Pontianak","Jakarta","Bali"],key:0,explanation:"The sentence tells us the family's origin is Pontianak."},
+  {number:17,chapter:2,level:"C2",prompt:"Lina says, “I am from Bali.” Where is Lina from?",options:["Bali","Medan","Surabaya"],key:0,explanation:"Lina says that she is from Bali."},
+  {number:18,chapter:2,level:"C4",prompt:"Father is from Java. Mother is from Sumatra. What can you say about their origins?",options:["They are from the same region.","They are from different regions.","They are from another country."],key:1,explanation:"Java and Sumatra are different regions, so the parents come from different regions."},
+  {number:19,chapter:3,level:"C1",prompt:"We cook food in the ....",options:["kitchen","bedroom","bathroom"],key:0,explanation:"The kitchen is the room where we cook food."},
+  {number:20,chapter:3,level:"C2",prompt:"Look at the picture. Where is the mother cooking?",figure:"kitchen",options:["In the kitchen","In the bedroom","In the garden"],key:0,explanation:"The picture shows a stove and cooking pot in the kitchen."},
+  {number:21,chapter:3,level:"C4",prompt:"Look at the picture. What is the father doing?",figure:"garden",options:["He is watering the plants.","He is washing the car.","He is reading a book."],key:0,explanation:"The father is holding a watering can and watering the plants."},
+  {number:22,chapter:3,level:"C1",prompt:"We sleep in the ....",options:["living room","bedroom","kitchen"],key:1,explanation:"A bedroom is a room for sleeping."},
+  {number:23,chapter:3,level:"C1",prompt:"We take a bath in the ....",options:["bathroom","dining room","garden"],key:0,explanation:"A bathroom is a room for bathing."},
+  {number:24,chapter:3,level:"C1",prompt:"We eat dinner in the ....",options:["bedroom","bathroom","dining room"],key:2,explanation:"A dining room is a room where the family eats meals."},
+  {number:25,chapter:3,level:"C4",prompt:"Look at the picture. What are the family members doing?",figure:"cleaning",options:["They are cleaning the house.","They are watching television.","They are sleeping."],key:0,explanation:"The picture shows family members sweeping and tidying their home."},
+  {number:26,chapter:3,level:"C2",prompt:"We watch television and welcome guests in the ....",options:["living room","bathroom","kitchen"],key:0,explanation:"The living room is a place to relax and welcome guests."},
+  {number:27,chapter:3,level:"C4",prompt:"Look at the picture of the house. Which part of the house has a front door for people to enter?",figure:"house",options:["The entrance","The roof","The garden"],key:0,explanation:"The front door is the entrance to the house."},
+  {number:28,chapter:3,level:"C4",prompt:"Mother cooks rice. Father sets the table. Who cooks rice?",options:["Father","Mother","Brother"],key:1,explanation:"The sentence says that Mother cooks rice."},
+  {number:29,chapter:3,level:"C4",prompt:"Rina's house has two bedrooms and one bathroom. How many bathrooms are there?",options:["One","Two","Three"],key:0,explanation:"The sentence says there is one bathroom."},
+  {number:30,chapter:3,level:"C3",prompt:"You are sleepy and want to sleep. Which room should you go to?",options:["The kitchen","The bedroom","The bathroom"],key:1,explanation:"The bedroom is the right place to sleep."},
+  {number:31,chapter:1,level:"C1",prompt:"Complete the sentence: “My name ___ Rina.”",key:["is"],explanation:"The correct sentence is “My name is Rina.”"},
+  {number:32,chapter:2,level:"C1",prompt:"Write the English word for “nenek”.",key:["grandmother","grandma"],explanation:"“Nenek” in English is grandmother or grandma."},
+  {number:33,chapter:2,level:"C1",prompt:"Complete the sentence: “My family is ___ Indonesia.”",key:["from"],explanation:"Use “from” to tell where your family comes from."},
+  {number:34,chapter:3,level:"C1",prompt:"We cook in the ___. Write the name of the room.",key:["kitchen"],explanation:"We cook in the kitchen."},
+  {number:35,chapter:3,level:"C4",prompt:"Write one activity you can do at home in English.",key:["reading","read","read a book","drawing","draw","draw pictures","cooking","cook","cleaning","clean","sweeping","sweep","sweep the floor","washing dishes","wash dishes","watering plants","water plants","playing","play","play games","studying","study","watching tv","watch tv"],explanation:"Many answers are possible, for example reading, drawing, cooking, cleaning, or playing."}
+];
+</script>
+<script src="matematika.js"></script>
+<script src="matematika.js"></script>
+</body>
+</html>
