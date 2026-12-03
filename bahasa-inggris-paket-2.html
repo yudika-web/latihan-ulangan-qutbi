@@ -218,8 +218,8 @@ body{background:#fff;color:#111;font-size:10.5pt}
 <script>
 "use strict";
 function isEnglishAnswerCorrect(answer, accepted) {
-  const normalize = value => String(value).normalize("NFKC").toLowerCase()
-    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").trim().replace(/\\s+/g, " ");
+  const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ").trim().replace(/\s+/g, " ");
   const submitted = normalize(answer);
   const keys = Array.isArray(accepted) ? accepted : [accepted];
   return submitted !== "" && keys.some(key => normalize(key) === submitted);
@@ -298,10 +298,10 @@ const questions = [
   {number:29,chapter:3,level:"C4",prompt:"After playing, toys are scattered on the floor. What should you do?",options:["Leave the toys there.","Put the toys back in their place.","Throw the toys out of the window."],key:1,explanation:"Putting toys back in their place helps keep the house clean and tidy."},
   {number:30,chapter:3,level:"C4",prompt:"Read: “Father waters the plants. Mother cooks dinner. I clean the table.” Who cleans the table?",options:["Father","Mother","I do"],key:2,explanation:"The last sentence says, “I clean the table.”"},
   {number:31,chapter:1,level:"C1",prompt:"Complete the sentence: “My name ___ Dodi.”",key:["is"],explanation:"The correct sentence is “My name is Dodi.”"},
-  {number:32,chapter:2,level:"C1",prompt:"Write the English word for “kakek”.",key:["grandfather","grandpa"],explanation:"“Kakek” in English is grandfather or grandpa."},
+  {number:32,chapter:2,level:"C1",prompt:"Write the English word for “kakek”.",key:["grandfather","grandpa","granddad","grandad"],explanation:"“Kakek” in English is grandfather or grandpa."},
   {number:33,chapter:2,level:"C1",prompt:"Complete the sentence: “My family is ___ Makassar.”",key:["from"],explanation:"Use “from” to tell where your family comes from."},
-  {number:34,chapter:3,level:"C1",prompt:"We have dinner in the ___.",key:["dining room"],explanation:"A dining room is a place where the family eats meals."},
-  {number:35,chapter:3,level:"C4",prompt:"Write one activity you can do with your family at home in English.",key:["cleaning","clean the house","cleaning the house","cooking","cook","cooking dinner","wash dishes","washing dishes","washing the dishes","sweeping","sweep the floor","watering plants","water the plants","reading","read a book","playing","play games","watching television","watch tv","study","studying"],explanation:"Possible answers include cleaning the house, cooking, washing dishes, reading, playing games, or watering plants."}
+  {number:34,chapter:3,level:"C1",prompt:"We have dinner in the ___.",key:["dining room","the dining room","diningroom","dining area","the dining area"],explanation:"A dining room is a place where the family eats meals."},
+  {number:35,chapter:3,level:"C4",prompt:"Write one activity you can do with your family at home in English.",key:["cleaning","clean the house","cleaning the house","tidying","tidy up","cooking","cook","cooking dinner","cook dinner","wash dishes","washing dishes","wash the dishes","washing the dishes","do the dishes","doing the dishes","sweeping","sweep the floor","watering plants","water the plants","watering the plants","reading","read a book","reading a book","reading books","read books","playing","play games","playing games","play football","playing football","play with toys","playing with toys","play with family","playing with family","play with my family","playing with my family","watching television","watch television","watching tv","watch tv","study","studying","do homework","doing homework","eating together","eat together","singing","sing","dancing","dance","gardening","garden","praying together","pray together","helping parents","help parents","helping my parents","help my parents","helping my family","help my family","talking together","talk together","exercising together","exercise together","washing the car","wash the car","making the bed","make the bed","feeding pets","feed pets","walking the dog","walk the dog"],explanation:"Possible answers include cleaning the house, cooking, washing dishes, reading, playing games, or watering plants."}
 ];
 </script>
 <script src="matematika.js"></script>
