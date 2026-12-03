@@ -47,7 +47,7 @@ function setupQutbi() {
 }
 
 function doGet() {
-  return json_({ service: 'qutbi-results', version: 4 });
+  return json_({ service: 'qutbi-results', version: 5 });
 }
 
 function doPost(event) {
