@@ -218,8 +218,8 @@ body{background:#fff;color:#111;font-size:10.5pt}
 <script>
 "use strict";
 function isEnglishAnswerCorrect(answer, accepted) {
-  const normalize = value => String(value).normalize("NFKC").toLowerCase()
-    .replace(/[^\\p{L}\\p{N}\\s]/gu, " ").trim().replace(/\\s+/g, " ");
+  const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ").trim().replace(/\s+/g, " ");
   const submitted = normalize(answer);
   const keys = Array.isArray(accepted) ? accepted : [accepted];
   return submitted !== "" && keys.some(key => normalize(key) === submitted);
@@ -298,10 +298,10 @@ const questions = [
   {number:29,chapter:3,level:"C4",prompt:"Rina's house has two bedrooms and one bathroom. How many bathrooms are there?",options:["One","Two","Three"],key:0,explanation:"The sentence says there is one bathroom."},
   {number:30,chapter:3,level:"C3",prompt:"You are sleepy and want to sleep. Which room should you go to?",options:["The kitchen","The bedroom","The bathroom"],key:1,explanation:"The bedroom is the right place to sleep."},
   {number:31,chapter:1,level:"C1",prompt:"Complete the sentence: “My name ___ Rina.”",key:["is"],explanation:"The correct sentence is “My name is Rina.”"},
-  {number:32,chapter:2,level:"C1",prompt:"Write the English word for “nenek”.",key:["grandmother","grandma"],explanation:"“Nenek” in English is grandmother or grandma."},
+  {number:32,chapter:2,level:"C1",prompt:"Write the English word for “nenek”.",key:["grandmother","grandma","granny"],explanation:"“Nenek” in English is grandmother or grandma."},
   {number:33,chapter:2,level:"C1",prompt:"Complete the sentence: “My family is ___ Indonesia.”",key:["from"],explanation:"Use “from” to tell where your family comes from."},
-  {number:34,chapter:3,level:"C1",prompt:"We cook in the ___. Write the name of the room.",key:["kitchen"],explanation:"We cook in the kitchen."},
-  {number:35,chapter:3,level:"C4",prompt:"Write one activity you can do at home in English.",key:["reading","read","read a book","drawing","draw","draw pictures","cooking","cook","cleaning","clean","sweeping","sweep","sweep the floor","washing dishes","wash dishes","watering plants","water plants","playing","play","play games","studying","study","watching tv","watch tv"],explanation:"Many answers are possible, for example reading, drawing, cooking, cleaning, or playing."}
+  {number:34,chapter:3,level:"C1",prompt:"We cook in the ___. Write the name of the room.",key:["kitchen","the kitchen"],explanation:"We cook in the kitchen."},
+  {number:35,chapter:3,level:"C4",prompt:"Write one activity you can do at home in English.",key:["reading","read","read a book","reading a book","read books","reading books","drawing","draw","draw pictures","draw a picture","drawing pictures","cooking","cook","cooking dinner","cook dinner","make food","making food","cleaning","clean","clean the house","cleaning the house","tidying","tidy","tidy up","tidying up","sweeping","sweep","sweep the floor","sweeping the floor","washing dishes","wash dishes","washing the dishes","wash the dishes","doing the dishes","do the dishes","watering plants","water plants","watering the plants","water the plants","playing","play","play games","playing games","play football","playing football","play with toys","playing with toys","play with my family","playing with my family","studying","study","doing homework","do homework","watching tv","watch tv","watching television","watch television","singing","sing","dancing","dance","helping","help","helping my family","help my family","helping my parents","help my parents","gardening","garden","praying","pray","eating together","eat together","talking","talk","exercising","exercise","listening to music","listen to music"],explanation:"Many answers are possible, for example reading, drawing, cooking, cleaning, or playing."}
 ];
 </script>
 <script src="matematika.js"></script>
